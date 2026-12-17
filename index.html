@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Блочная мастерская</title>
+<script>try{const R=document.documentElement,a=localStorage.getItem('blockshop-acc');if(a)R.dataset.acc=a;R.dataset.theme=localStorage.getItem('blockshop-theme')==='light'?'light':'dark'}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23f28ab2' d='M6 0h1v1h-1zM6 1h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1z'/%3E%3Cpath fill='%23ffc4da' d='M6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM6 8h1v1h-1zM6 9h1v1h-1zM6 10h1v1h-1z'/%3E%3C/svg%3E">
 
 <meta name="claude:search" content="3D-редактор построек Minecraft в браузере, похож на просмотрщик схем Litematica. Можно крутить постройку, смотреть слои и список материалов, заменять или удалять блоки и скачать результат в .litematic или .mcstructure. Тёмная и светлая тема.">
@@ -753,7 +754,7 @@ async function load(u8,name){
    const x=i%q.sz[0],z=Math.floor(i/q.sz[0])%q.sz[2],y=Math.floor(i/(q.sz[0]*q.sz[2]));
    const gi=((y+q.min[1]-mn[1])*size[2]+z+q.min[2]-mn[2])*size[0]+x+q.min[0]-mn[0];grid[gi]=base+id;owner[gi]=ri}}
  M={root,pal,grid,owner,size,themed:new Map,sym:{mode:0,cx:size[0]-1,cz:size[2]-1},cellEdits:false,regs:regs.map(q=>({name:q.name,min:q.min.map((v,i)=>v-mn[i]),sz:q.sz,orig:q.orig}))};hist=[];fut=[];fileName=name;B.on=false;document.body.classList.remove('building','plan');$('plan').hidden=true;$('fname').textContent=name.replace(/_/g,' ');
- lo=0;hi=size[1]-1;for(const k of['lo','hi'])$(k).max=hi;
+ lo=0;hi=size[1]-1;$('single').checked=false;for(const k of['lo','hi'])$(k).max=hi;
  resetView();refresh();if(prog)applyProgress(prog);}
 // marks are stored relative to the corner of the actual blocks, so a re-export that trims empty space keeps them in place
 function blockMin(){const[X,Y,Z]=M.size,m=[X,Y,Z];for(let y=0,i=0;y<Y;y++)for(let z=0;z<Z;z++)for(let x=0;x<X;x++,i++)if(!empty(M.grid[i])){if(x<m[0])m[0]=x;if(y<m[1])m[1]=y;if(z<m[2])m[2]=z}return m[0]===X?[0,0,0]:m}
@@ -1137,7 +1138,8 @@ function run(ops,mode){ops=withSym(ops).filter(q=>{const e=empty(cellAt(q.c));re
  if(add.length){const mn=[0,1,2].map(i=>add.reduce((t,q)=>Math.min(t,q.c[i]),1e9)),g=grow(mn),sh=g.map((v,i)=>v-mn[i]);
   for(const q of ops)q.c=q.c.map((v,i)=>v+sh[i]);
   grow([0,1,2].map(i=>add.reduce((t,q)=>Math.max(t,q.c[i]),0)));
-  for(const q of add){lo=Math.min(lo,q.c[1]);hi=Math.max(hi,q.c[1])}}
+  for(const q of add){lo=Math.min(lo,q.c[1]);hi=Math.max(hi,q.c[1])}
+  if(lo!==hi)$('single').checked=false}
  return setCells(ops.map(q=>[...q.c,q.name?palId(q.name,q.props):-1]))}
 function paintOp(c,o){const p=M.pal[cellAt(c)],k=info(o).kind,same=info(p.name).kind===k&&k!=='box'&&k!=='entity'&&multi(o)===multi(p.name)&&(!/_leaves$/.test(o)||/_leaves$/.test(short(p.name)));
  return{c,name:'minecraft:'+o,props:same?{...p.props}:defaultProps(o),fresh:!same}}
@@ -1474,7 +1476,7 @@ function list(){const L=$('list'),q=$('q').value.trim(),all=counts();L.textConte
  if(!L.children.length)L.append(el('div','mut',T('Ничего не нашлось')))}
 $('tabM').onclick=()=>{matTab='mat';list()};$('tabF').onclick=()=>{matTab='farm';list()};$('tabC').onclick=()=>{matTab='craft';$('q').value='';list()};
 let grew=false;
-function refresh(cells){$('lo').value=lo;$('hi').value=hi;$('loV').textContent=lo+1;$('hiV').textContent=hi+1;$('undo').disabled=!hist.length;$('redo').disabled=!fut.length;select();
+function refresh(cells){layerLabels();$('undo').disabled=!hist.length;$('redo').disabled=!fut.length;select();
  if(cells&&!grew&&lo===built.lo&&hi===built.hi&&B.on===built.dim)build(touched(cells));else build();grew=false;list();drawSym();if(B.on)renderBuild()}
 const snap=()=>({pal:M.pal.map(p=>p.name),themed:new Map(M.themed)});
 function edit(from,to){unsaved=true;hist.push(snap());fut=[];for(const p of M.pal)if(p.name===from)p.name=to;refresh()}
@@ -1513,12 +1515,17 @@ function replaceAll(name,o){const cells=[],[X,Y,Z]=M.size,hit=M.pal.map(p=>p.nam
 $('pclose').onclick=()=>$('pick').style.display='none';
 $('pick').onclick=e=>{if(e.target===$('pick'))$('pick').style.display='none'};
 $('q').oninput=list;
+function span(){const[X,Y,Z]=M.size,n=X*Z,any=y=>{for(let i=y*n,e=i+n;i<e;i++)if(!empty(M.grid[i]))return true;return false};
+ let a=0,b=Y-1;while(a<b&&!any(a))a++;while(b>a&&!any(b))b--;return[a,b]}
+function layerLabels(){const[a,b]=span(),num=y=>Math.max(a,Math.min(b,y))-a+1;
+ for(const k of['lo','hi']){$(k).min=a;$(k).max=M.size[1]-1}
+ $('lo').value=lo;$('hi').value=hi;$('loV').textContent=num(lo);$('hiV').textContent=num(hi)}
 function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){if(e?.target.id==='lo')hi=lo;else lo=hi}else if(lo>hi){if(e?.target.id==='lo')hi=lo;else lo=hi}
- $('lo').value=lo;$('hi').value=hi;$('loV').textContent=lo+1;$('hiV').textContent=hi+1;relayer()}
+ layerLabels();relayer()}
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
-const VER='17.12.2026 19:04',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
+const VER='17.12.2026 19:41',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
 const SUN=ICO('<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>'),MOON=ICO('<path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="currentColor"/>');
 function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='light'?MOON:SUN;$('verT').textContent=VER.startsWith('__')?'':T('Обновление от ')+VER;$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
 {let t=null;try{t=localStorage.getItem('blockshop-theme')}catch(e){}setTheme(t==='light'?'light':'dark')}
@@ -1558,7 +1565,7 @@ const UNDO_LABEL={'Назад (Ctrl+Z)':1};
 function setAcc(a){const R=document.documentElement;if(a)R.dataset.acc=a;
  for(const b of $('accs').children)b.classList.toggle('on',b.dataset.a===R.dataset.acc);
  if(picked.size)drawMarks();dirty=true}
-$('accs').onclick=e=>{e.stopPropagation();const a=e.target.dataset.a;if(!a)return;try{localStorage.setItem('blockshop-acc',a)}catch(x){}setAcc(a)};
+$('accs').onclick=e=>{e.stopPropagation();const a=e.target.dataset.a;if(!a)return;try{localStorage.setItem('blockshop-acc',a);localStorage.setItem('blockshop-acc-t',Date.now())}catch(x){}setAcc(a);window.onAccPick?.()};
 try{setAcc(localStorage.getItem('blockshop-acc'))}catch(x){}
 function setLang(l){lang=LI[l]===undefined?'ru':l;try{localStorage.setItem('blockshop-lang',lang)}catch(e){}
  document.documentElement.lang=lang;document.title=T('Блочная мастерская');
@@ -1707,16 +1714,16 @@ function bagItems(a,b){const[X,,Z]=M.size,pc=new Int32Array(M.pal.length);
  return farmItems(pc)}
 const bagSlots=items=>items.reduce((t,[k,n])=>t+Math.ceil(n/stackOf(k)),0);
 function bagFit(a){let b=a;while(b+1<M.size[1]&&bagSlots(bagItems(a,b+1))<=36)b++;return b}
-function bagSet(a,b,from){const t=M.size[1]-1,cl=v=>Math.max(0,Math.min(t,Math.round(v)||0));a=cl(a);b=cl(b);
+function bagSet(a,b,from){const[f,t]=span(),cl=v=>Math.max(f,Math.min(t,Math.round(v)||0));a=cl(a);b=cl(b);
  if(a>b){if(from==='b')a=b;else b=a}
  BAG.a=a;BAG.b=b;BAG.took.clear();bagDraw()}
 function bagDraw(){
  $('gT').textContent='🎒 '+T('Взять с собой');$('gX').setAttribute('aria-label',T('Закрыть'));
  const R=$('grange');R.textContent='';
  for(const[k,l]of[['a','со слоя'],['b','по слой']]){const r=el('div','gstep'),m=el('button',null,'−'),p=el('button',null,'+'),i=el('input');
-  i.type='number';i.inputMode='numeric';i.value=BAG[k]+1;i.id='g'+k;i.setAttribute('aria-label',T(l));
+  i.type='number';i.inputMode='numeric';i.value=BAG[k]-span()[0]+1;i.id='g'+k;i.setAttribute('aria-label',T(l));
   const go=v=>k==='a'?bagSet(v,BAG.b,k):bagSet(BAG.a,v,k);
-  m.onclick=()=>go(BAG[k]-1);p.onclick=()=>go(BAG[k]+1);i.onchange=()=>go(i.value-1);r.append(el('span',null,T(l)),m,i,p);R.append(r)}
+  m.onclick=()=>go(BAG[k]-1);p.onclick=()=>go(BAG[k]+1);i.onchange=()=>go(+i.value-1+span()[0]);r.append(el('span',null,T(l)),m,i,p);R.append(r)}
  const C=$('gchips');C.textContent='';
  for(const[id,l,f]of[['gOne','этот слой',()=>bagSet(B.y,B.y)],['gTen','10 слоёв',()=>bagSet(B.y,B.y+9)],['gFit','сколько влезет за раз',()=>bagSet(B.y,bagFit(B.y))],['gAll','до самого верха',()=>bagSet(B.y,M.size[1]-1)]]){
   const x=el('button',null,T(l));x.id=id;x.onclick=f;C.append(x)}
@@ -1756,7 +1763,7 @@ function renderBuild(){
  document.body.classList.toggle('bdel',B.del);$('bDel').classList.toggle('on',B.del);$('bUndo').disabled=!B.ops.length;
  $('bHint').textContent=T(B.del?'Клацни по блоку, и он удалится из постройки':matchMedia('(pointer:coarse)').matches?'Тап: выделить блок. Зажми и веди по блокам: все станут построенными. С отмеченного: отметки снимаются':'Левая кнопка: выделить блок. Правая: построила, блок станет прозрачным');
  const[X,Y,Z]=M.size;for(let y=0;y<Y;y++)for(const[n,c]of layerCounts(y)){total+=c;done+=got(y+'|'+n,c)}
- $('bY').textContent=(B.y+1)+' / '+Y;$('bR').max=Y-1;$('bR').value=B.y;
+ {const[a,b]=span();$('bY').textContent=(B.y-a+1)+' / '+(b-a+1);$('bR').min=Math.min(a,B.y);$('bR').max=Math.max(b,B.y);$('bR').value=B.y}
  $('bBar').style.width=(total?done/total*100:0)+'%';
  $('bProg').textContent=total&&done===total?T('Постройка готова!'):T('Построено ')+done+T(' из ')+total+' ('+Math.floor(total?done/total*100:0)+'%)';
  $('bagB').textContent='🎒 '+T('Взять с собой');
@@ -1897,7 +1904,7 @@ $('bExit').onclick=exitBuild;
  addEventListener('popstate',e=>{const was=hd;hd=e.state?.bs||0;if(!touch()||hd>=was)return;
   const o=open();if(o.length)o.pop()();else history.back()})}
 $('bPrev').onclick=()=>goLayer(B.y-1,-1);$('bNext').onclick=()=>goLayer(B.y+1,1);
-$('bR').oninput=e=>goLayer(+e.target.value,1);
+$('bR').oninput=e=>{const v=+e.target.value;goLayer(v,v<B.y?-1:1)};
 for(const b of $('bModes').children)b.onclick=()=>{B.mode=b.dataset.m;renderBuild()};
 $('bDone').onclick=()=>{const ch=layerCells(B.y).filter(q=>!B.cells.has(q.join()));if(ch.length){B.ops.push({cells:ch,on:true,y:B.y});markCells(ch,true)}if(B.y<M.size[1]-1)goLayer(B.y+1,1);else renderBuild()};
 /* ---------- export ---------- */
@@ -2019,13 +2026,14 @@ addEventListener('storage',async e=>{if(e.key!=='blockshop-tab'||!e.newValue||e.
  c.append(el('b',null,T('Мастерская открыта в другой вкладке')),el('span','mut',T('Чтобы отметки и правки не затёрли друг друга, тут пауза')),k);d.append(c);document.body.append(d)});
 const asBuild=()=>({id:LIB.id,M,name:fileName,n:hist.length,top:hist[hist.length-1],u:unsaved});
 const asSame=(x,y)=>!!x&&x.id===y.id&&x.M===y.M&&x.name===y.name&&x.n===y.n&&x.top===y.top&&x.u===y.u;
-const asView=()=>{const v=B.on?B.saved:{lo,hi,single:$('single').checked,top:hi===M.size[1]-1};
+const curView=()=>{if(B.on)return B.saved;const a=W.on?W.back.lo:lo,b=W.on?W.back.hi:hi;return{lo:a,hi:b,single:$('single').checked,top:b===M.size[1]-1}};
+const asView=()=>{const v=curView();
  return JSON.stringify([fileName,B.on,B.on?B.y:0,B.mode,v,AS.marks,B.on?0:hist.length,JSON.stringify(farmGot())])};
 function asPending(){if(AS.frozen||AS.loading||!LIB.id)return false;return AS.busy||!asSame(AS.b,asBuild())||AS.p!==asView()}
 async function asSave(){if(AS.frozen||AS.loading||AS.busy||!LIB.id||!fileName||stroke||$('themes').style.display==='grid')return;
  const b=asBuild(),p=asView(),nb=!asSame(AS.b,b);if(!nb&&p===AS.p)return;
  AS.busy=true;try{
-  const o=blockMin(),v=B.on?B.saved:{lo,hi,single:$('single').checked,top:hi===M.size[1]-1};
+  const o=blockMin(),v=curView();
   const rec={name:fileName,prog:getProgress(),on:B.on,mode:B.mode,view:{...v,lo:v.lo-o[1],hi:v.hi-o[1]}};
   const data=nb?await pipe(writeNBT(litematicRoot(),false),new CompressionStream('gzip')):null;
   let q=LIB.list.find(x=>x.id===b.id);if(!q){q={id:b.id,hash:LIB.hash};LIB.list.push(q)}
@@ -2268,6 +2276,15 @@ window.SITE={user:null,err:null};
    try{localStorage.setItem('blockshop-uid',u.uid)}catch(e){}
    ready(u)});
  }catch(e){SITE.err=e;console.warn('firebase',e)}
+ // the accent colour follows the Google account; the newest choice wins
+ user.then(u=>{const d=firebase.firestore().collection('data/users/'+u.uid).doc('prefs');
+  const mine=()=>{try{return{acc:localStorage.getItem('blockshop-acc'),t:+localStorage.getItem('blockshop-acc-t')||0}}catch(e){return{acc:null,t:0}}};
+  let far=null;
+  const push=()=>{const m=mine();if(!m.acc)return;far={acc:m.acc,t:m.t||1};d.set(far).catch(e=>console.warn('prefs',e))};
+  window.onAccPick=push;
+  d.onSnapshot(s=>{const r=s.exists?s.data():null,m=mine();
+   if(r&&r.acc&&(!m.acc||r.t>m.t)){far=r;try{localStorage.setItem('blockshop-acc',r.acc);localStorage.setItem('blockshop-acc-t',r.t)}catch(e){}setAcc(r.acc)}
+   else if(m.acc&&(!r||m.t>(r.t||0))&&!(far&&far.acc===m.acc))push()},e=>console.warn('prefs',e))}).catch(()=>{});
  window.claude={use:async n=>{
   if(SITE.err||(n!=='db'&&n!=='user'))return null;
   const u=await user;
