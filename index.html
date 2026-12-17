@@ -58,8 +58,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <div id="walkUI" hidden><i id="cross"></i><button id="walkX">✕ <span>Выйти</span></button><button id="walkFly">✈️ <span>Полёт</span></button><div id="walkH"></div><div id="joy"><i></i></div><button id="jumpB" aria-label="Прыжок">⤒</button><button id="downB" aria-label="Вниз" hidden>⤓</button></div>
 <div id="symP" class="fl" hidden><b id="symT">Симметрия</b><button data-sym="0">Выключена</button><button data-sym="1">Красная стенка</button><button data-sym="2">Синяя стенка</button><button data-sym="3">Обе сразу</button><div class="st" data-ax="x"><span class="dot r"></span><button data-d="-1">◀</button><span class="lb">Двигать</span><button data-d="1">▶</button></div><div class="st" data-ax="z"><span class="dot b"></span><button data-d="-1">◀</button><span class="lb">Двигать</span><button data-d="1">▶</button></div></div>
 <div id="brushP" class="fl" hidden><b id="brT">Толщина кисти</b><div class="st"><button data-size="1">1</button><button data-size="3">3</button><button data-size="5">5</button></div></div>
-<div id="fillP" class="fl" hidden><b id="fillS"></b><small id="fillH"></small><div id="fillC"><div class="st"><span class="lb" id="fillTop">Верх</span><button data-e="hi,-1">−</button><button data-e="hi,1">＋</button></div><div class="st"><span class="lb" id="fillBot">Низ</span><button data-e="lo,-1">−</button><button data-e="lo,1">＋</button></div><button class="p" id="fillGo">Заполнить всё</button><button id="fillRe">Покрасить только блоки</button><button id="fillDel">Удалить внутри</button><button id="fillCopy">Копировать</button><button id="fillX">Отмена</button></div></div>
-<div id="tools"><button data-tool="select" class="ic on" title="Выбрать" aria-label="Выбрать">👆</button><button data-tool="multi" class="ic" title="Выбрать несколько (или Ctrl + клик)" aria-label="Выбрать несколько (или Ctrl + клик)">⧉</button><button data-tool="add" class="ic" title="Поставить блок" aria-label="Поставить блок">＋</button><button data-tool="brush" class="ic" title="Кисть" aria-label="Кисть">🖌️</button><button data-tool="fill" class="ic" title="Заливка" aria-label="Заливка">▦</button><button id="symB" class="ic" title="Симметрия" aria-label="Симметрия">🪞</button><button data-tool="paste" class="ic" title="Вставить (Ctrl+V)" aria-label="Вставить (Ctrl+V)" hidden>📋</button><button id="slotB" class="ic" title="Какой блок ставим" aria-label="Какой блок ставим" hidden><span class="sw"></span></button></div>
+<div id="rulP" class="fl" hidden><b id="rulS"></b><small id="rulH"></small><small id="rulN" class="mut"></small><button id="rulX">Готово</button></div><div id="fillP" class="fl" hidden><b id="fillS"></b><small id="fillH"></small><div id="fillC"><div class="st"><span class="lb" id="fillTop">Верх</span><button data-e="hi,-1">−</button><button data-e="hi,1">＋</button></div><div class="st"><span class="lb" id="fillBot">Низ</span><button data-e="lo,-1">−</button><button data-e="lo,1">＋</button></div><button class="p" id="fillGo">Заполнить всё</button><button id="fillRe">Покрасить только блоки</button><button id="fillDel">Удалить внутри</button><button id="fillCopy">Копировать</button><button id="fillX">Отмена</button></div></div>
+<div id="tools"><button data-tool="select" class="ic on" title="Выбрать" aria-label="Выбрать">👆</button><button data-tool="multi" class="ic" title="Выбрать несколько (или Ctrl + клик)" aria-label="Выбрать несколько (или Ctrl + клик)">⧉</button><button data-tool="add" class="ic" title="Поставить блок" aria-label="Поставить блок">＋</button><button data-tool="brush" class="ic" title="Кисть" aria-label="Кисть">🖌️</button><button data-tool="fill" class="ic" title="Заливка" aria-label="Заливка">▦</button><button id="symB" class="ic" title="Симметрия" aria-label="Симметрия">🪞</button><button data-tool="ruler" class="ic" title="Линейка" aria-label="Линейка">📏</button><button data-tool="paste" class="ic" title="Вставить (Ctrl+V)" aria-label="Вставить (Ctrl+V)" hidden>📋</button><button id="slotB" class="ic" title="Какой блок ставим" aria-label="Какой блок ставим" hidden><span class="sw"></span></button></div>
 <div id="tip">Тяни, чтобы крутить · нажми на блок, чтобы изменить</div></div>
 <style>
 #q,#pq{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px}
@@ -75,7 +75,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <input id="bR" type="range" min="0" aria-label="Слой">
 <div class="bar"><i id="bBar"></i></div><div class="mut" id="bProg"></div>
 <div id="bModes"><button data-m="plan">План</button><button data-m="3d">3D</button></div>
-<div id="bTools"><button id="bDel">🗑 Удалять блоки</button><button id="bUndo">↩ Отменить</button></div><div class="mut" id="bHint"></div>
+<div id="bTools"><button id="bDel">🗑 Удалять блоки</button><button id="bUndo">↩ Отменить</button><button id="bRul">📏 Линейка</button></div><div class="mut" id="bHint"></div>
 <button id="bagB"></button>
 <div id="bList"></div>
 <button class="p" id="bDone">Слой готов, дальше →</button></div>
@@ -252,6 +252,9 @@ body.building.bdel #view canvas{cursor:crosshair}
 #tools [hidden]{display:none}
 #slotB .sw{display:block;width:28px;height:28px}
 body.building #tools,body.building .fl{display:none}
+body.building #rulP:not([hidden]){display:flex;bottom:auto;top:34px;padding:8px 12px;gap:4px;min-width:0;width:max-content;max-width:calc(100% - 70px)}body.building #rulX{padding:6px 14px}
+#rulP{padding:8px 12px;gap:3px;min-width:0}#rulX{padding:6px 14px;margin-top:3px}#rulS{font-size:17px}#rulH{line-height:1.35}#rulN{font-size:11px}
+#bTools button#bRul.on{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
 #selAll[hidden]{display:none}
 #selAll small{color:var(--mut)}
 #sel{flex-wrap:wrap;justify-content:center}
@@ -270,7 +273,7 @@ body.building #tools,body.building .fl{display:none}
 .fl button.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
 #fillC{display:flex;flex-direction:column;gap:8px}
 #fillC[hidden]{display:none}
-@media (min-width:821px) and (min-height:541px),(min-width:821px) and (pointer:fine){#fillP{left:auto;right:12px;transform:none;bottom:auto;top:62px}}
+@media (min-width:821px) and (min-height:541px),(min-width:821px) and (pointer:fine){#fillP,body:not(.building) #rulP{left:auto;right:12px;transform:none;bottom:auto;top:62px}}
 .dot{width:12px;height:12px;border-radius:50%}.dot.r{background:#ff5d73}.dot.b{background:#4d9fff}
 #symB.on{box-shadow:inset 0 0 0 2px var(--acc)}
 #tabs{display:flex;gap:8px}
@@ -467,16 +470,16 @@ button.p:hover:not(:disabled){filter:brightness(1.07)}
 </style>
 <style>
 @media (max-width:820px),(orientation:landscape) and (max-height:540px) and (pointer:coarse){
- body.building #bp{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:8px}
+ body.building #bp{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-content:start;gap:8px}
  #bp>*{grid-column:1/-1}
- #bp>.bn{grid-column:1;grid-row:1}
- #bp>.bh{grid-column:2;grid-row:1;align-self:center}
+ #bp>.bn{grid-column:1/3;grid-row:1}
+ #bp>.bh{grid-column:3;grid-row:1;align-self:center}
  #bpT{display:none}
  #bp>#bModes{grid-column:1;grid-row:5}
- #bp>#bTools{grid-column:2;grid-row:5;display:flex!important;gap:6px}
- #bTools button{font-size:0!important;width:46px;min-height:40px;padding:0!important;flex:none}
+ #bp>#bTools{grid-column:2/4;grid-row:5;display:flex!important;gap:6px}
+ #bTools button{font-size:0!important;width:44px;min-height:40px;padding:0!important;flex:none}
  #bTools button::before{font-size:17px}
- #bDel::before{content:'🗑'}#bUndo::before{content:'↩'}
+ #bDel::before{content:'🗑'}#bUndo::before{content:'↩'}#bRul::before{content:'📏'}
  body:not(.bdel) #bHint{display:none}
  .menu{max-height:calc(100dvh - 20px);overflow-y:auto}
  body.sheet #toast{position:fixed!important;top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
@@ -569,6 +572,10 @@ const SH={stairs:'ступеньки',slab:'плита',fence:'забор',trapd
 const ALIAS={'shelves:spruce_shelf':'minecraft:spruce_shelf','diagonalfences:minecraft/acacia_fence':'minecraft:acacia_fence','biomesoplenty:dead_fence':'minecraft:pale_oak_fence','biomesoplenty:potted_red_maple_sapling':'minecraft:potted_cherry_sapling','biomesoplenty:potted_flowering_oak_sapling':'minecraft:potted_oak_sapling'};
 const short=n=>(ALIAS[n]||n).replace(/^minecraft:/,'');
 const D={
+'Линейка':['Лінійка','Ruler'],'📏 Линейка':['📏 Лінійка','📏 Ruler'],
+'Нажми на первый блок':['Натисни на перший блок','Tap the first block'],'Теперь на второй блок':['Тепер на другий блок','Now tap the second block'],
+'Это один и тот же блок':['Це той самий блок','That is the same block'],'Блоков, считая оба крайних':['Блоків, рахуючи обидва крайні','Blocks, counting both ends'],
+'на восток':['на схід','east'],'на запад':['на захід','west'],'на юг':['на південь','south'],'на север':['на північ','north'],'вверх':['вгору','up'],'вниз':['вниз','down'],
 'Войти через Google':['Увійти через Google','Sign in with Google'],
 'Потом':['Потім','Later'],
 'Постройки и отметки сохраняются в этот аккаунт':['Будівлі й позначки зберігаються в цей акаунт','Builds and marks are saved to this account'],
@@ -1051,7 +1058,7 @@ const cv=rd.domElement,pts=new Map;let moved=0,pd=0,duo=false; // duo: a second 
 cv.oncontextmenu=e=>e.preventDefault();
 let LP=0;
 cv.addEventListener('pointerdown',e=>{clearTimeout(LP);if(e.pointerType!=='touch'||!B.on||W.on)return;
- LP=setTimeout(()=>{const p=pts.get(e.pointerId);if(duo||pts.size!==1||!p||Math.hypot(p[0]-e.clientX,p[1]-e.clientY)>10||!B.on||B.del||BS)return;const h=cast(e);if(!h||!h.cell)return;
+ LP=setTimeout(()=>{const p=pts.get(e.pointerId);if(duo||pts.size!==1||!p||Math.hypot(p[0]-e.clientX,p[1]-e.clientY)>10||!B.on||B.del||RU.on||BS)return;const h=cast(e);if(!h||!h.cell)return;
   if(bsStart(e.pointerId,h.cell,e.clientX,e.clientY,(x,y)=>cast({clientX:x,clientY:y})?.cell)){moved=99;navigator.vibrate?.(30)}},320)});
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>clearTimeout(LP));
 cv.style.webkitTouchCallout='none';
@@ -1075,7 +1082,7 @@ cv.onpointermove=e=>{if(W.on){const d=W.drag;if(d&&d[0]===e.pointerId){if(!docum
  else if(e.buttons&2||e.shiftKey){const s=orb.d/800;orb.t.x-=Math.cos(orb.a)*dx*s;orb.t.z+=Math.sin(orb.a)*dx*s;orb.t.y+=dy*s}
  else{orb.a-=dx*.008;orb.e=Math.max(-1.45,Math.min(1.45,orb.e+dy*.008))}dirty=true};
 cv.onpointercancel=e=>{W.drag=null;if(BS&&e.pointerId===BS.id)bsEnd();if(stroke)strokeEnd(true);pts.delete(e.pointerId)};
-cv.onpointerup=e=>{if(W.drag&&W.drag[0]===e.pointerId)W.drag=null;if(W.on)return;if(BS&&e.pointerId===BS.id)bsEnd();if(stroke&&e.pointerId===stroke.id){strokeEnd();return}pts.delete(e.pointerId);if(B.on){if(moved<=5&&!duo&&!pts.size&&(e.button===0||e.button===2)){const h=cast(e);bAct(h&&h.cell,e.button===2)}return}if(moved>5||duo||e.button)return;clickBuild(e)};
+cv.onpointerup=e=>{if(W.drag&&W.drag[0]===e.pointerId)W.drag=null;if(W.on)return;if(BS&&e.pointerId===BS.id)bsEnd();if(stroke&&e.pointerId===stroke.id){strokeEnd();return}pts.delete(e.pointerId);if(B.on){if(moved<=5&&!duo&&!pts.size&&(e.button===0||e.button===2)){const h=cast(e);if(RU.on&&e.button===0)rulTap(h&&h.cell);else bAct(h&&h.cell,e.button===2)}return}if(moved>5||duo||e.button)return;clickBuild(e)};
 cv.addEventListener('pointermove',e=>{let show=false;
  if(tool==='paste'&&clip&&!B.on&&!W.on&&!pts.size&&e.pointerType==='mouse')pasteShow(cast(e));
  if(tool==='add'&&!B.on&&!pts.size&&e.pointerType==='mouse'){const h=cast(e);if(h){ghost.position.set(h.place[0]+.5,h.place[1]+.5,h.place[2]+.5);ghost.material.color.set(accent());show=true}}
@@ -1281,6 +1288,7 @@ function cast(e){const r=cv.getBoundingClientRect(),rc=new THREE.Raycaster;rc.se
 function place(c){if(!empty(cellAt(c))){toast(T('Тут уже занято'));return}
  clearSel();run([{c,name:'minecraft:'+placeId,props:defaultProps(placeId),fresh:true}],'place')}
 function clickBuild(e){const h=cast(e);
+ if(tool==='ruler'){if(h)rulTap(h.cell||h.place);return}
  if(tool==='add'){if(h)place(h.place);return}
  if(tool==='brush')return;
  if(tool==='paste'){if(!h||!clip)return;if(e.pointerType==='mouse')pasteAt(h);else{pasteShow(h);$('pasteGo').hidden=false}return}
@@ -1356,7 +1364,7 @@ for(const b of document.querySelectorAll('[data-sym]'))b.onclick=()=>{M.sym.mode
 for(const d of document.querySelectorAll('#symP [data-ax]'))for(const b of d.querySelectorAll('button'))b.onclick=()=>{M.sym['c'+d.dataset.ax]+=+b.dataset.d;drawSym();drawBox()};
 for(const b of document.querySelectorAll('[data-size]')){b.classList.toggle('on',+b.dataset.size===brushSize);b.onclick=()=>{brushSize=+b.dataset.size;for(const x of document.querySelectorAll('[data-size]'))x.classList.toggle('on',x===b)}}
 function hintOff(){const e=$('toast');if(e.firstElementChild.textContent===T('Веди по блокам, чтобы красить. Крутить: тяни за пустое место'))e.style.display='none'}
-function setTool(t){tool=t;hintOff();for(const b of document.querySelectorAll('[data-tool]'))b.classList.toggle('on',b.dataset.tool===t);
+function setTool(t){tool=t;hintOff();if((t==='ruler')!==RU.on&&!B.on)rulOn(t==='ruler');for(const b of document.querySelectorAll('[data-tool]'))b.classList.toggle('on',b.dataset.tool===t);
  $('slotB').hidden=!['add','brush','fill'].includes(t);ghost.visible=false;box=null;$('symP').hidden=true;$('brushP').hidden=t!=='brush';
  if(['add','brush','fill'].includes(t)){clearSel();showSlot()}
  $('pasteP').hidden=t!=='paste';$('pasteGo').hidden=true;pasteHit=null;pasteG.visible=false;if(t==='paste'){clearSel();pasteBuild()}
@@ -1368,6 +1376,28 @@ addEventListener('keydown',e=>{if(e.target.closest?.('input')||B.on||$('pick').s
  if(e.key==='Escape'){clearSel();box=null;$('symP').hidden=true;fillUI()}
  if((e.key==='Delete'||e.key==='Backspace')&&picked.size&&!stroke){e.preventDefault();deleteCells([...picked.values()])}
  if(picked.size&&!stroke&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){if(e.code==='KeyR')$('selRot').click();if(e.code==='KeyF')$('selFlip').click()}});
+// ---- ruler: two blocks, how far apart
+const RU={on:false,a:null,b:null},rulG=new THREE.Group;scene.add(rulG);rulG.renderOrder=5;
+function rulOn(v){RU.on=v;RU.a=RU.b=null;if(v&&B.on&&B.del)B.del=false;rulUI();if(B.on)renderBuild()}
+function rulTap(c){if(!c)return;if(!RU.a||RU.b){RU.a=[...c];RU.b=null}else RU.b=[...c];navigator.vibrate?.(15);rulUI()}
+function rulUI(){const P=$('rulP');P.hidden=!RU.on;$('bRul').classList.toggle('on',RU.on&&B.on);
+ const{a,b}=RU;let S=T('Линейка'),H='',N='';
+ if(RU.on){if(!a)H=T('Нажми на первый блок');else if(!b)H=T('Теперь на второй блок');
+  else{const d=[0,1,2].map(i=>b[i]-a[i]);
+   if(!d[0]&&!d[1]&&!d[2])H=T('Это один и тот же блок');
+   else{S='X '+(Math.abs(d[0])+1)+' · Y '+(Math.abs(d[1])+1)+' · Z '+(Math.abs(d[2])+1);N=T('Блоков, считая оба крайних');
+    H=[[d[0],'на восток','на запад'],[d[1],'вверх','вниз'],[d[2],'на юг','на север']].filter(q=>q[0]).map(([v,p,m])=>Math.abs(v)+' '+T(v>0?p:m)).join(' · ')}}}
+ $('rulS').textContent=S;$('rulH').textContent=H;$('rulN').textContent=N;$('rulN').hidden=!N;
+ for(const m of rulG.children)m.geometry.dispose();rulG.clear();
+ const col=new THREE.Color(accent()),cs=[a,b].filter(Boolean);
+ for(const c of cs){const g=new THREE.BoxGeometry(1.08,1.08,1.08),f=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.3,depthWrite:false,depthTest:false})),l=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:col,depthTest:false}));
+  for(const o of[f,l]){o.position.set(c[0]+.5,c[1]+.5,c[2]+.5);o.renderOrder=5;rulG.add(o)}}
+ if(a&&b){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0]+.5,a[1]+.5,a[2]+.5),new THREE.Vector3(b[0]+.5,a[1]+.5,a[2]+.5),new THREE.Vector3(b[0]+.5,a[1]+.5,b[2]+.5),new THREE.Vector3(b[0]+.5,b[1]+.5,b[2]+.5)]);
+  const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:col,depthTest:false}));l.renderOrder=5;rulG.add(l)}
+ dirty=true;if(B.on&&B.mode==='plan')drawPlan()}
+$('rulX').onclick=()=>{if(B.on)rulOn(false);else setTool('select')};
+$('bRul').onclick=()=>rulOn(!RU.on);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&RU.on&&!W.on){e.stopImmediatePropagation();if(B.on)rulOn(false);else setTool('select')}},true);
 let clip=null,embed=false,pasteHit=null;
 const pasteG=new THREE.Group;scene.add(pasteG);pasteG.visible=false;
 function copyCells(cells){const m=new Map;
@@ -1610,7 +1640,7 @@ function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){i
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
-const VER='17.12.2026 21:40',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
+const VER='17.12.2026 23:35',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
 const SUN=ICO('<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>'),MOON=ICO('<path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="currentColor"/>');
 function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='light'?MOON:SUN;$('verT').textContent=VER.startsWith('__')?'':T('Обновление от ')+VER;$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
 {let t=null;try{t=localStorage.getItem('blockshop-theme')}catch(e){}setTheme(t==='light'?'light':'dark')}
@@ -1640,8 +1670,8 @@ $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';openFile(f)};
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();openFile(e.dataTransfer.files[0])});
 /* ---------- language ---------- */
-const UI=[['#libB'],['#libT'],['#libX'],['#libNew'],['#dlP'],['#dlP small'],['#bDel'],['#bUndo'],['#accT'],['#tabC span'],['#cicons span'],['#czip'],['#selCopy span'],['#fillCopy'],['#pasteH'],['#pasteRot span'],['#pasteMir span'],['[data-emb="0"]'],['[data-emb="1"]'],['#pasteGo'],['#pasteX'],['#walkX span'],['#walkFly span'],['#tabM span:first-child'],['#tabF span'],['#symT'],['[data-sym="0"]'],['[data-sym="1"]'],['[data-sym="2"]'],['[data-sym="3"]'],['#symP .lb'],['#brT'],['#fillTop'],['#fillBot'],['#fillGo'],['#fillRe'],['#fillDel'],['#fillX'],['#selRot span'],['#selFlip span'],['#themesB'],['#tT'],['#tH'],['#tclose'],['#selAll span'],['#buildB'],['#bpT'],['#bExit'],['#bLayT'],['[data-m=plan]'],['#bDone'],['#top b'],['#zipb'],['#open'],['#dlT'],['#dlL'],['#dlL small'],['#dlB'],['#langT'],['#zip2'],['#texb'],['#ctrlT'],['.keys span'],['#lay summary'],['#lay label'],['#all'],['#selR'],['#selD'],['#mat b'],['#pclose'],['#toast button']];
-const UIA=[['#pzIn','aria-label'],['#pzOut','aria-label'],['#pzFit','aria-label'],['[data-tool=paste]','title'],['#undo','aria-label'],['#redo','aria-label'],['#cback','aria-label'],['#cclose','aria-label'],['[data-tool=paste]','aria-label'],['#selCopy','title'],['#walkB','title'],['#walkB','aria-label'],['#jumpB','aria-label'],['#downB','aria-label'],['[data-tool=brush]','title'],['[data-tool=brush]','aria-label'],['[data-tool=fill]','title'],['[data-tool=fill]','aria-label'],['#symB','title'],['#symB','aria-label'],['#selRot','title'],['#selFlip','title'],['[data-tool=select]','title'],['[data-tool=select]','aria-label'],['[data-tool=multi]','title'],['[data-tool=multi]','aria-label'],['[data-tool=add]','title'],['[data-tool=add]','aria-label'],['#slotB','title'],['#slotB','aria-label'],['#bPrev','aria-label'],['#bNext','aria-label'],['#bR','aria-label'],['#gear','aria-label'],['#undo','title'],['#undo','aria-label'],['#redo','title'],['#redo','aria-label'],['#reset','title'],['#reset','aria-label'],['#selX','aria-label'],['#q','placeholder'],['#pq','placeholder']];
+const UI=[['#bRul'],['#rulX'],['#libT'],['#libX'],['#libNew'],['#dlP'],['#dlP small'],['#bDel'],['#bUndo'],['#accT'],['#tabC span'],['#cicons span'],['#czip'],['#selCopy span'],['#fillCopy'],['#pasteH'],['#pasteRot span'],['#pasteMir span'],['[data-emb="0"]'],['[data-emb="1"]'],['#pasteGo'],['#pasteX'],['#walkX span'],['#walkFly span'],['#tabM span:first-child'],['#tabF span'],['#symT'],['[data-sym="0"]'],['[data-sym="1"]'],['[data-sym="2"]'],['[data-sym="3"]'],['#symP .lb'],['#brT'],['#fillTop'],['#fillBot'],['#fillGo'],['#fillRe'],['#fillDel'],['#fillX'],['#selRot span'],['#selFlip span'],['#themesB'],['#tT'],['#tH'],['#tclose'],['#selAll span'],['#buildB'],['#bpT'],['#bExit'],['#bLayT'],['[data-m=plan]'],['#bDone'],['#top b'],['#zipb'],['#open'],['#dlT'],['#dlL'],['#dlL small'],['#dlB'],['#langT'],['#zip2'],['#texb'],['#ctrlT'],['.keys span'],['#lay summary'],['#lay label'],['#all'],['#selR'],['#selD'],['#mat b'],['#pclose'],['#toast button']];
+const UIA=[['[data-tool=ruler]','title'],['[data-tool=ruler]','aria-label'],['#pzIn','aria-label'],['#pzOut','aria-label'],['#pzFit','aria-label'],['[data-tool=paste]','title'],['#undo','aria-label'],['#redo','aria-label'],['#cback','aria-label'],['#cclose','aria-label'],['[data-tool=paste]','aria-label'],['#selCopy','title'],['#walkB','title'],['#walkB','aria-label'],['#jumpB','aria-label'],['#downB','aria-label'],['[data-tool=brush]','title'],['[data-tool=brush]','aria-label'],['[data-tool=fill]','title'],['[data-tool=fill]','aria-label'],['#symB','title'],['#symB','aria-label'],['#selRot','title'],['#selFlip','title'],['[data-tool=select]','title'],['[data-tool=select]','aria-label'],['[data-tool=multi]','title'],['[data-tool=multi]','aria-label'],['[data-tool=add]','title'],['[data-tool=add]','aria-label'],['#slotB','title'],['#slotB','aria-label'],['#bPrev','aria-label'],['#bNext','aria-label'],['#bR','aria-label'],['#gear','aria-label'],['#undo','title'],['#undo','aria-label'],['#redo','title'],['#redo','aria-label'],['#reset','title'],['#reset','aria-label'],['#selX','aria-label'],['#q','placeholder'],['#pq','placeholder']];
 const orig=[];
 for(const[q]of UI)for(const e of document.querySelectorAll(q)){const t=[...e.childNodes].find(x=>x.nodeType===3&&x.data.trim());if(t)orig.push([v=>t.data=t.data.replace(t.data.trim(),v),t.data.trim(),t,t.data])}
 for(const x of orig){const node=x[2],pre=x[3].match(/^\s*/)[0],post=x[3].match(/\s*$/)[0];x[0]=v=>node.data=pre+v+post}
@@ -1840,15 +1870,15 @@ addEventListener('keydown',e=>{if($('bag').style.display!=='grid')return;e.stopI
 function doneCounts(){const m=new Map,[X,Y,Z]=M.size;
  for(const k of B.cells){const c=k.split(',').map(Number),id=cellAt(c);if(empty(id))continue;const q=c[1]+'|'+M.pal[id].name;m.set(q,(m.get(q)||0)+1)}
  return m}
-$('bDel').onclick=()=>{B.del=!B.del;if(B.del)B.hl=null;renderBuild()};
+$('bDel').onclick=()=>{B.del=!B.del;if(B.del){B.hl=null;if(RU.on){RU.on=false;rulUI()}}renderBuild()};
 $('bUndo').onclick=bUndo;
-function enterBuild(){B.fit='';B.fy=null;B.saved={lo,hi,single:$('single').checked,top:hi===M.size[1]-1};B.on=true;B.hl=null;B.del=false;B.ops=[];B.key=buildKey();
+function enterBuild(){if(tool==='ruler')setTool('select');RU.on=false;rulUI();B.fit='';B.fy=null;B.saved={lo,hi,single:$('single').checked,top:hi===M.size[1]-1};B.on=true;B.hl=null;B.del=false;B.ops=[];B.key=buildKey();
  B.done=new Set;B.cells=new Set;B.y=-1;try{let v=null;if(B.mem?.key===B.key)v=B.mem.v;else v=JSON.parse(localStorage.getItem(B.key));if(v){B.done=new Set(v.done);B.cells=new Set(v.cells||[]);B.y=v.y}}catch(e){}
  if(B.done.size){for(const k of B.done){const i=k.indexOf('|'),y=+k.slice(0,i);if(y>=0&&y<M.size[1])for(const c of layerCells(y,k.slice(i+1)))B.cells.add(c.join())}B.done.clear();saveBuild()}
  if(!(B.y>=0&&B.y<M.size[1]&&layerCounts(B.y).length)){const Y=M.size[1],was=B.y>=0&&B.y<Y?B.y:0;B.y=was;while(B.y<Y-1&&!layerCounts(B.y).length)B.y++;
   if(!layerCounts(B.y).length){B.y=was;while(B.y>0&&!layerCounts(B.y).length)B.y--}}
  document.body.classList.add('building');select();box=null;$('symP').hidden=true;drawBox();drawSym();renderBuild()}
-function exitBuild(){B.on=false;document.body.classList.remove('building','plan','bdel');$('plan').hidden=true;
+function exitBuild(){RU.on=false;rulUI();B.on=false;document.body.classList.remove('building','plan','bdel');$('plan').hidden=true;
  const t=M.size[1]-1,S=B.saved||{lo:0,hi:t,top:true,single:false};hi=S.top?t:Math.min(S.hi,t);lo=Math.min(S.lo,hi);$('single').checked=S.single;refresh()}
 function goLayer(y,dir){y=Math.max(0,Math.min(M.size[1]-1,y));
  let z=y;while(z>=0&&z<M.size[1]&&!layerCounts(z).length)z+=dir;
@@ -1930,6 +1960,13 @@ function drawPlan(){const c=$('plan');if(c.hidden)return;
  g.stroke();
  if(PH&&PH.i<nx&&PH.j<nz){g.globalAlpha=.12;g.fillStyle=acc;g.fillRect(ox+PH.i*cell,oz,cell,H_);g.fillRect(ox,oz+PH.j*cell,W_,cell);
   g.globalAlpha=1;g.strokeStyle=acc;g.lineWidth=2;g.strokeRect(ox+PH.i*cell,oz+PH.j*cell,cell,cell);g.lineWidth=1}
+ if(RU.on&&RU.a){const P=c=>[ox+(c[0]-PG.x0)*cell,oz+(c[2]-PG.z0)*cell],[ax,az]=P(RU.a);
+  if(RU.b){const[bx,bz]=P(RU.b);g.globalAlpha=.14;g.fillStyle=acc;g.fillRect(Math.min(ax,bx),Math.min(az,bz),Math.abs(bx-ax)+cell,Math.abs(bz-az)+cell);
+   g.globalAlpha=1;g.strokeStyle=acc;g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();g.moveTo(ax+cell/2,az+cell/2);g.lineTo(bx+cell/2,az+cell/2);g.lineTo(bx+cell/2,bz+cell/2);g.stroke();g.setLineDash([])}
+  g.globalAlpha=1;g.lineWidth=3;
+  for(const c of[RU.a,RU.b])if(c){const[x,z]=P(c);g.strokeStyle=acc;if(c[1]!==B.y)g.setLineDash([4,3]);g.strokeRect(x+1.5,z+1.5,cell-3,cell-3);g.setLineDash([]);
+   if(cell>=14){g.fillStyle=acc;g.beginPath();g.arc(x+cell/2,z+cell/2,Math.min(5,cell/5),0,7);g.fill()}}
+  g.lineWidth=1}
  g.globalAlpha=1;g.fillStyle=V('--panel');g.fillRect(0,0,w,RW);g.fillRect(0,0,RW,h);
  g.font='11px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
  const step=m=>[1,2,5,10,20,50,100,200].find(n=>n*cell>=m)||500,sx=step(24),sz=step(16);
@@ -1958,7 +1995,7 @@ P.onpointerdown=e=>{
  if(e.button!==0)return;
  P.setPointerCapture(e.pointerId);PP.set(e.pointerId,loc(e));
  if(PP.size===1){const t=PT={moved:false,long:false,at:PP.get(e.pointerId),timer:0},c=planCell(e);
-  if(e.pointerType!=='mouse'&&c&&!B.del)t.timer=setTimeout(()=>{if(PT===t&&!t.moved&&PP.size===1&&B.on&&!BS&&bsStart(e.pointerId,c,e.clientX,e.clientY,(x,y)=>planCell({clientX:x,clientY:y}))){t.long=true;navigator.vibrate?.(30)}},320)}
+  if(e.pointerType!=='mouse'&&c&&!B.del&&!RU.on)t.timer=setTimeout(()=>{if(PT===t&&!t.moved&&PP.size===1&&B.on&&!BS&&bsStart(e.pointerId,c,e.clientX,e.clientY,(x,y)=>planCell({clientX:x,clientY:y}))){t.long=true;navigator.vibrate?.(30)}},320)}
  else if(PT){if(BS)bsDrop();clearTimeout(PT.timer);PT.moved=true}};
 P.onpointermove=e=>{
  if(e.pointerType==='mouse'&&!PP.size)planHover(planCell(e));
@@ -1975,7 +2012,7 @@ P.onpointerup=P.onpointercancel=e=>{
  if(BS&&e.pointerId===BS.id)bsEnd();
  if(!PP.delete(e.pointerId)||PP.size||!PT)return;
  const t=PT;PT=null;clearTimeout(t.timer);
- if(e.type==='pointerup'&&!t.moved&&!t.long)bAct(planCell(e),false)};
+ if(e.type==='pointerup'&&!t.moved&&!t.long){const c=planCell(e);if(RU.on)rulTap(c);else bAct(c,false)}};
 P.onpointerleave=e=>{if(e.pointerType==='mouse'&&!PP.size&&!PD)planHover(null)};
 const mid=f=>()=>{if(PG)planZoom(RW+(PG.w-RW)/2,RW+(PG.h-RW)/2,f)};
 $('pzIn').onclick=mid(1.5);$('pzOut').onclick=mid(1/1.5);$('pzFit').onclick=()=>{PV.z=1;PV.x=PV.y=0;drawPlan()}}
