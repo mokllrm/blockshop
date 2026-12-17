@@ -1518,7 +1518,7 @@ function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){i
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
-const VER='17.12.2026 18:57',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
+const VER='17.12.2026 19:04',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
 const SUN=ICO('<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>'),MOON=ICO('<path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="currentColor"/>');
 function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='light'?MOON:SUN;$('verT').textContent=VER.startsWith('__')?'':T('Обновление от ')+VER;$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
 {let t=null;try{t=localStorage.getItem('blockshop-theme')}catch(e){}setTheme(t==='light'?'light':'dark')}
@@ -1802,13 +1802,16 @@ function drawPlan(){const c=$('plan');if(c.hidden)return;
   let id=M.grid[(B.y*Z+z)*X+x],below=false;
   if(empty(id)){if(!B.y)continue;id=M.grid[((B.y-1)*Z+z)*X+x];below=true;if(empty(id))continue}
   const name=M.pal[id].name,q=info(name);
-  if(B.cells.has(x+','+(below?B.y-1:B.y)+','+z)||(!below&&B.done.has(B.y+'|'+name))){if(!below){g.globalAlpha=.55;
-    if(cell<7){g.fillStyle=acc;g.globalAlpha=.3;g.fillRect(px,pz,cw,ch);continue}
-    g.strokeStyle=acc;g.lineWidth=Math.max(1,cell/12);g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(px+cell*.3,pz+cell*.52);g.lineTo(px+cell*.45,pz+cell*.67);g.lineTo(px+cell*.72,pz+cell*.35);g.stroke();g.lineWidth=1}continue}
-  g.globalAlpha=below?.14:B.hl?(B.hl===name?1:.22):1;
+  const ok=B.cells.has(x+','+(below?B.y-1:B.y)+','+z)||(!below&&B.done.has(B.y+'|'+name));
+  if(ok&&below)continue;
+  g.globalAlpha=(below?.14:B.hl?(B.hl===name?1:.22):1)*(ok?.38:1);
   const key=texKey(name,true);
   if(q.kind!=='?'&&(names(key).some(t=>real.has(t))||!['entity','pot','bed','wall_banner','cross','box'].includes(q.kind))){const[u,v]=slot(key);g.drawImage(AT,u*1024,v*1024,16,16,px,pz,cw,ch)}
   else{g.fillStyle=q.c;g.fillRect(px+cw*.15,pz+ch*.15,Math.max(1,cw*.7),Math.max(1,ch*.7))}
+  if(ok){if(cell<7){g.fillStyle=acc;g.globalAlpha=.3;g.fillRect(px,pz,cw,ch);continue}
+   const lw=Math.max(1,cell/10);g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(px+cell*.28,pz+cell*.52);g.lineTo(px+cell*.44,pz+cell*.68);g.lineTo(px+cell*.73,pz+cell*.34);
+   g.globalAlpha=.4;g.strokeStyle='#000';g.lineWidth=lw+Math.max(1.5,cell/14);g.stroke();
+   g.globalAlpha=1;g.strokeStyle='#fff';g.lineWidth=lw;g.stroke();g.lineWidth=1;continue}
   if(!below&&B.hl===name&&cell>=7){g.strokeStyle=acc;g.lineWidth=2;g.strokeRect(px+1,pz+1,cw-2,ch-2);g.lineWidth=1}
  }
  // every fifth line is stronger: easier to count
