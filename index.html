@@ -41,7 +41,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <div class="menu" id="set" hidden><b id="langT">Язык</b><div id="langs"><button data-l="uk">Укр</button><button data-l="ru">Рус</button><button data-l="en">Eng</button></div>
 <button id="zip2">Текстуры из .zip</button><button id="texb">Текстуры из папки</button>
 <b id="accT">Цвет</b><div id="accs"><button data-a="pink" style="--c:#f28ab2" aria-label="pink"></button><button data-a="lavender" style="--c:#8b5bd0" aria-label="lavender"></button><button data-a="blue" style="--c:#5b9be6" aria-label="blue"></button><button data-a="mint" style="--c:#5fc9a3" aria-label="mint"></button><button data-a="peach" style="--c:#f3a171" aria-label="peach"></button></div>
-<b id="ctrlT">Управление</b><div class="keys" id="touchH"></div><div class="keys" id="deskH"><span>WASD: летать</span><span>Пробел / Shift: вверх / вниз</span><span>Мышь: крутить, колёсико: зум</span><span>Правая кнопка: двигать</span></div></div></div></div>
+<b id="ctrlT">Управление</b><div class="keys" id="touchH"></div><div class="keys" id="deskH"><span>WASD: летать</span><span>Пробел / Shift: вверх / вниз</span><span>Мышь: крутить, колёсико: зум</span><span>Правая кнопка: двигать</span></div><small id="verT" class="mut" style="display:block;text-align:center;font-size:11px;margin-top:6px"></small></div></div></div>
 <div id="view"><div id="toast"><span></span><button hidden>Вернуть</button></div>
 <div id="hist"><button id="undo" class="ic" disabled title="Назад (Ctrl+Z)" aria-label="Назад">↶</button><button id="redo" class="ic" disabled title="Вперёд (Ctrl+Shift+Z)" aria-label="Вперёд">↷</button></div>
 <button id="reset" class="ic" title="Показать постройку целиком" aria-label="Показать постройку целиком">⌖</button>
@@ -595,7 +595,7 @@ const D={
 'Текстуры':['Текстури','Textures'],'Темы':['Теми','Themes'],'Стройка':['Будова','Build'],'Постройки':['Споруди','Builds'],'Открыть':['Відкрити','Open'],'Скачать':['Скачати','Download'],
 '🗂 Постройки':['🗂 Споруди','🗂 Builds'],'Мои постройки':['Мої споруди','My builds'],'Закрыть':['Закрити','Close'],'+ Открыть файл':['+ Відкрити файл','+ Open a file'],
 'Приблизить':['Наблизити','Zoom in'],'Отдалить':['Віддалити','Zoom out'],'Показать целиком':['Показати повністю','Fit to screen'],
-'Взять с собой':['Взяти з собою','What to bring'],'со слоя':['з шару','from'],'по слой':['по шар','to'],'этот слой':['цей шар','this layer'],'10 слоёв':['10 шарів','10 layers'],'сколько влезет за раз':['скільки влізе за раз','as much as fits'],'до самого верха':['до самого верху','to the top'],'Влезет за раз':['Влізе за раз','Fits in one trip'],'За раз не влезет':['За раз не влізе','Won’t fit in one trip'],'Тут уже всё построено':['Тут уже все збудовано','Everything here is built already'],' или ':[' або ',' or '],
+'Обновление от ':['Оновлення від ','Updated '],'Взять с собой':['Взяти з собою','What to bring'],'со слоя':['з шару','from'],'по слой':['по шар','to'],'этот слой':['цей шар','this layer'],'10 слоёв':['10 шарів','10 layers'],'сколько влезет за раз':['скільки влізе за раз','as much as fits'],'до самого верха':['до самого верху','to the top'],'Влезет за раз':['Влізе за раз','Fits in one trip'],'За раз не влезет':['За раз не влізе','Won’t fit in one trip'],'Тут уже всё построено':['Тут уже все збудовано','Everything here is built already'],' или ':[' або ',' or '],
 'Тап: выделить блок. Зажми и веди по блокам: все станут построенными. С отмеченного: отметки снимаются':['Тап: виділити блок. Затисни і веди по блоках: усі стануть збудованими. З позначеного: позначки знімаються','Tap: highlight a block. Hold and drag over blocks to mark them built. Start on a marked one to unmark'],
 'Эта постройка у тебя уже есть, открыла с твоими отметками':['Ця споруда в тебе вже є, відкрила з твоїми позначками','You already have this build, opened it with your marks'],
 'построено ':['збудовано ','built '],'ещё не начата':['ще не почата','not started'],
@@ -1518,7 +1518,9 @@ function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){i
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
-function setTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='light'?'☾':'☀';$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
+const VER='17.12.2026 18:57',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
+const SUN=ICO('<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>'),MOON=ICO('<path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="currentColor"/>');
+function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='light'?MOON:SUN;$('verT').textContent=VER.startsWith('__')?'':T('Обновление от ')+VER;$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
 {let t=null;try{t=localStorage.getItem('blockshop-theme')}catch(e){}setTheme(t==='light'?'light':'dark')}
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
 $('texb').onclick=()=>$('tex').click();
