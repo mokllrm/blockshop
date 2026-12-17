@@ -203,7 +203,11 @@ body.building.plan #pinfo:not([hidden]){display:block;position:absolute;left:34p
 .lc .pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--sel)}
 .lc .tx{display:block;padding:8px 10px 10px}
 .lc .tx b{display:block;overflow-wrap:anywhere}.lc .tx small{display:block;color:var(--mut)}
-.lc .del{position:absolute;top:6px;right:6px;width:34px;height:34px;padding:0;border-radius:11px}
+.lc .del,.lc .ren{position:absolute;top:6px;right:6px;width:34px;height:34px;padding:0;border-radius:11px}
+.lc .ren{right:46px}
+.lc .ed{display:flex;gap:6px;padding:8px}
+.lc .ed input{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:var(--line);border:1px solid var(--acc);border-radius:11px;padding:0 10px;height:38px;outline:none}
+.lc .ed button{width:38px;height:38px;padding:0;border-radius:11px;flex:none}
 #plan[hidden]{display:none}
 #view canvas#plan{border-radius:22px}
 #bp{display:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:6px 6px 14px var(--dk),-5px -5px 12px var(--lt);padding:18px;min-height:0;flex-direction:column;gap:12px}
@@ -334,7 +338,8 @@ body.walking #view>*:not(canvas):not(#walkUI){display:none!important}
 #gchips{display:flex;flex-wrap:wrap;gap:6px}#gchips button{flex:1 1 40%;font-size:12.5px;padding:8px 6px}
 #gsum{padding:10px 12px;border-radius:14px;background:var(--line);font-size:13.5px;line-height:1.4}
 #gsum b{display:block;font-size:15px}#gsum.over b{color:#e5484d}
-#glist{flex:1;min-height:60px;overflow:auto;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}
+#list{overflow-x:hidden}
+#glist{flex:1;min-height:60px;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}
 #glist .row{display:flex;align-items:center;gap:10px;padding:8px}
 #glist .row .n{flex:1}#glist .row.got{opacity:.42}
 #glist input{width:22px;height:22px;accent-color:var(--acc);flex:none}
@@ -596,7 +601,7 @@ const D={
 'Текстуры':['Текстури','Textures'],'Темы':['Теми','Themes'],'Стройка':['Будова','Build'],'Постройки':['Споруди','Builds'],'Открыть':['Відкрити','Open'],'Скачать':['Скачати','Download'],
 '🗂 Постройки':['🗂 Споруди','🗂 Builds'],'Мои постройки':['Мої споруди','My builds'],'Закрыть':['Закрити','Close'],'+ Открыть файл':['+ Відкрити файл','+ Open a file'],
 'Приблизить':['Наблизити','Zoom in'],'Отдалить':['Віддалити','Zoom out'],'Показать целиком':['Показати повністю','Fit to screen'],
-'Обновление от ':['Оновлення від ','Updated '],'Взять с собой':['Взяти з собою','What to bring'],'со слоя':['з шару','from'],'по слой':['по шар','to'],'этот слой':['цей шар','this layer'],'10 слоёв':['10 шарів','10 layers'],'сколько влезет за раз':['скільки влізе за раз','as much as fits'],'до самого верха':['до самого верху','to the top'],'Влезет за раз':['Влізе за раз','Fits in one trip'],'За раз не влезет':['За раз не влізе','Won’t fit in one trip'],'Тут уже всё построено':['Тут уже все збудовано','Everything here is built already'],' или ':[' або ',' or '],
+'Переименовать':['Перейменувати','Rename'],'Название постройки':['Назва споруди','Build name'],'Обновление от ':['Оновлення від ','Updated '],'Взять с собой':['Взяти з собою','What to bring'],'со слоя':['з шару','from'],'по слой':['по шар','to'],'этот слой':['цей шар','this layer'],'10 слоёв':['10 шарів','10 layers'],'сколько влезет за раз':['скільки влізе за раз','as much as fits'],'до самого верха':['до самого верху','to the top'],'Влезет за раз':['Влізе за раз','Fits in one trip'],'За раз не влезет':['За раз не влізе','Won’t fit in one trip'],'Тут уже всё построено':['Тут уже все збудовано','Everything here is built already'],' или ':[' або ',' or '],
 'Тап: выделить блок. Зажми и веди по блокам: все станут построенными. С отмеченного: отметки снимаются':['Тап: виділити блок. Затисни і веди по блоках: усі стануть збудованими. З позначеного: позначки знімаються','Tap: highlight a block. Hold and drag over blocks to mark them built. Start on a marked one to unmark'],
 'Эта постройка у тебя уже есть, открыла с твоими отметками':['Ця споруда в тебе вже є, відкрила з твоїми позначками','You already have this build, opened it with your marks'],
 'построено ':['збудовано ','built '],'ещё не начата':['ще не почата','not started'],
@@ -1535,7 +1540,7 @@ function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){i
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
-const VER='17.12.2026 19:53',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
+const VER='17.12.2026 20:16',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
 const SUN=ICO('<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>'),MOON=ICO('<path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="currentColor"/>');
 function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='light'?MOON:SUN;$('verT').textContent=VER.startsWith('__')?'':T('Обновление от ')+VER;$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
 {let t=null;try{t=localStorage.getItem('blockshop-theme')}catch(e){}setTheme(t==='light'?'light':'dark')}
@@ -1724,9 +1729,15 @@ function bagItems(a,b){const[X,,Z]=M.size,pc=new Int32Array(M.pal.length);
  return farmItems(pc)}
 const bagSlots=items=>items.reduce((t,[k,n])=>t+Math.ceil(n/stackOf(k)),0);
 function bagFit(a){let b=a;while(b+1<M.size[1]&&bagSlots(bagItems(a,b+1))<=36)b++;return b}
+const bagKey=()=>'blockshop-bag:'+(LIB.id?'#'+LIB.id:fileName.replace(/(_edit)+$/,''));
+function bagSave(){const f=span()[0];try{localStorage.setItem(bagKey(),JSON.stringify({a:BAG.a-f,b:BAG.b-f,took:[...BAG.took]}))}catch(e){}}
+function bagLoad(){const[f,t]=span(),cl=v=>Math.max(f,Math.min(t,v));let v=null;try{v=JSON.parse(localStorage.getItem(bagKey()))}catch(e){}
+ if(v&&Number.isInteger(v.a)&&Number.isInteger(v.b)){BAG.a=cl(v.a+f);BAG.b=Math.max(BAG.a,cl(v.b+f));BAG.took=new Set(v.took||[])}
+ else{BAG.a=BAG.b=B.y;BAG.took=new Set}}
 function bagSet(a,b,from){const[f,t]=span(),cl=v=>Math.max(f,Math.min(t,Math.round(v)||0));a=cl(a);b=cl(b);
  if(a>b){if(from==='b')a=b;else b=a}
- BAG.a=a;BAG.b=b;BAG.took.clear();bagDraw()}
+ if(a!==BAG.a||b!==BAG.b)BAG.took.clear();
+ BAG.a=a;BAG.b=b;bagSave();bagDraw()}
 function bagDraw(){
  $('gT').textContent='🎒 '+T('Взять с собой');$('gX').setAttribute('aria-label',T('Закрыть'));
  const R=$('grange');R.textContent='';
@@ -1744,10 +1755,10 @@ function bagDraw(){
  const L=$('glist');L.textContent='';
  for(const[k,c]of items){const sn=short(k),red=k==='minecraft:redstone',nm=k.startsWith('minecraft:')&&SPECIAL[sn]?T(SPECIAL[sn]):info(red?'minecraft:redstone_wire':k).ru;
   const r=el('label','row'),b=el('input');b.type='checkbox';b.checked=BAG.took.has(k);r.classList.toggle('got',b.checked);r.dataset.k=k;r.dataset.c=c;
-  b.onchange=()=>{b.checked?BAG.took.add(k):BAG.took.delete(k);r.classList.toggle('got',b.checked)};
+  b.onchange=()=>{b.checked?BAG.took.add(k):BAG.took.delete(k);r.classList.toggle('got',b.checked);bagSave()};
   const t=el('span','n',nm),st=stackOf(k);t.append(el('small',null,amount(c,st)+' · '+plural(Math.ceil(c/st),WSL)));
   r.append(swatch(red?'minecraft:redstone_wire':k==='minecraft:water_bucket'?'minecraft:water':k==='minecraft:lava_bucket'?'minecraft:lava':k),t,b);L.append(r)}}
-$('bagB').onclick=()=>{BAG.a=BAG.b=B.y;BAG.took.clear();bagDraw();$('bag').style.display='grid'};
+$('bagB').onclick=()=>{bagLoad();bagDraw();$('bag').style.display='grid'};
 $('gX').onclick=()=>$('bag').style.display='none';
 $('bag').onclick=e=>{if(e.target===$('bag'))$('bag').style.display='none'};
 addEventListener('keydown',e=>{if($('bag').style.display!=='grid')return;e.stopImmediatePropagation();if(e.key==='Escape')$('bag').style.display='none'},true);
@@ -1830,7 +1841,9 @@ function drawPlan(){const c=$('plan');if(c.hidden)return;
    const lw=Math.max(1,cell/10);g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(px+cell*.28,pz+cell*.52);g.lineTo(px+cell*.44,pz+cell*.68);g.lineTo(px+cell*.73,pz+cell*.34);
    g.globalAlpha=.4;g.strokeStyle='#000';g.lineWidth=lw+Math.max(1.5,cell/14);g.stroke();
    g.globalAlpha=1;g.strokeStyle='#fff';g.lineWidth=lw;g.stroke();g.lineWidth=1;continue}
-  if(!below&&B.hl===name&&cell>=7){g.strokeStyle=acc;g.lineWidth=2;g.strokeRect(px+1,pz+1,cw-2,ch-2);g.lineWidth=1}
+  if(!below&&B.hl===name&&cell>=7){g.strokeStyle=acc;g.lineWidth=2;g.strokeRect(px+1,pz+1,cw-2,ch-2);g.lineWidth=1;
+   if(/_slab$/.test(name)){const t=M.pal[id].props.type||'bottom',s=Math.max(3,Math.round(cell*.24)),sq=y=>{g.beginPath();g.roundRect?g.roundRect(px+cw-s,y,s,s,s*.3):g.rect(px+cw-s,y,s,s);g.fill()};
+    g.fillStyle=acc;if(t!=='bottom')sq(pz);if(t!=='top')sq(pz+ch-s)}}
  }
  // every fifth line is stronger: easier to count
  g.strokeStyle=mut;g.globalAlpha=.45;g.lineWidth=1;g.beginPath();
@@ -2111,14 +2124,31 @@ async function renderLib(){const G=$('lgrid');G.textContent='';
    for(let i=0;i<100&&AS.busy;i++)await nap(100);
    const was=q.id===LIB.id;if(was)AS.loading=true;
    LIB.list=LIB.list.filter(x=>x!==q);
-   try{for(const k of Object.keys(localStorage))if(k.startsWith('blockshop-build:#'+q.id+':')||k==='blockshop-farm:#'+q.id)localStorage.removeItem(k)}catch(e){}
+   try{for(const k of Object.keys(localStorage))if(k.startsWith('blockshop-build:#'+q.id+':')||k==='blockshop-farm:#'+q.id||k==='blockshop-bag:#'+q.id)localStorage.removeItem(k)}catch(e){}
    await idb('readwrite',st=>{st.delete('b:'+q.id);st.delete('p:'+q.id);return st.put(LIB.list,'lib')});
    if(was){B.mem=null;LIB.id=null;exitWalk();
     const nx=[...LIB.list].sort((a,b)=>b.t-a.t);let ok=false;
     for(const x of nx)if(ok=await openEntry(x.id))break;
     if(!ok)await openDemo();AS.loading=false}
    renderLib()};
-  c.append(go,d);G.append(c)}}
+  const rn=el('button','ren','✏️');rn.title=T('Переименовать');rn.setAttribute('aria-label',T('Переименовать')+': '+q.name);
+  rn.onclick=()=>{if(c.querySelector('.ed'))return;
+   const f=el('form','ed'),i=el('input'),y=el('button','p','✓'),x=el('button',null,'✕');
+   i.value=q.name.replace(/(_edit)+$/,'').replace(/_/g,' ');i.maxLength=80;i.setAttribute('aria-label',T('Название постройки'));
+   x.type='button';x.onclick=renderLib;x.setAttribute('aria-label',T('Отмена'));
+   i.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')renderLib()};
+   f.onsubmit=async e=>{e.preventDefault();const v=i.value.replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim();
+    if(v)await renameBuild(q.id,v,Date.now());renderLib()};
+   f.append(i,y,x);c.append(f);i.focus();i.select()};
+  c.append(go,d,rn);G.append(c)}}
+async function renameBuild(id,name,nt){
+ for(let i=0;i<100&&AS.busy;i++)await nap(100);
+ const q=LIB.list.find(x=>x.id===id);if(!q)return;
+ q.name=name;q.nt=nt;
+ if(id===LIB.id){fileName=name;$('fname').textContent=name.replace(/_/g,' ')}
+ try{const a=await idb('readonly',st=>st.get('b:'+id)),p=await idb('readonly',st=>st.get('p:'+id));
+  await idb('readwrite',st=>{if(a)st.put({...a,name},'b:'+id);if(p)st.put({...p,name},'p:'+id);return st.put(LIB.list,'lib')})}catch(e){}
+ if(id===LIB.id&&AS.b)AS.b={...AS.b,name}}
 $('libB').onclick=async()=>{if(!AS.ok){toast(T('В этом браузере список построек недоступен'));return}
  await asFlush();await renderLib();$('lib').style.display='grid'};
 $('libX').onclick=()=>$('lib').style.display='none';
@@ -2177,20 +2207,24 @@ async function syOne(id){
  if(!live||rm.dv!==q?.dv){
   const mine=q&&(!live||(st?q.dv!==st.dv:!!a.unsaved));
   if(mine){syStat('run');const u8=new Uint8Array(a.data),dv=q.dv,n=await putChunks(id,dv,u8);
-   await setDoc(k,{name:q.name,hash:q.hash||null,dv,n,t:q.t||Date.now(),thumb:q.thumb||null});
+   await setDoc(k,{name:q.name,nt:q.nt||0,hash:q.hash||null,dv,n,t:q.t||Date.now(),thumb:q.thumb||null});
    if(live&&rm.dv!==dv)await dropChunks(id,rm.dv,rm.n);
    st={dv,map:live?st?.map:undefined}}
   else{syStat('run');const u8=await getChunks(id,rm.dv,rm.n);
    if(hashOf(u8)!==rm.dv)throw Error('hash');
    const cur=id===LIB.id;if(cur&&(!syIdle()||asPending())){SY.again=true;return}
    if(!q){q={id};LIB.list.push(q)}
-   Object.assign(q,{name:rm.name,hash:rm.hash,t:rm.t,dv:rm.dv});if(rm.thumb)q.thumb=rm.thumb;
+   Object.assign(q,{name:rm.name,nt:rm.nt||0,hash:rm.hash,t:rm.t,dv:rm.dv});if(rm.thumb)q.thumb=rm.thumb;
    await idb('readwrite',s=>{s.put({name:rm.name,data:u8,unsaved:false},'b:'+id);return s.put(LIB.list,'lib')});
    st={dv:rm.dv,map:st?.map};
    if(cur){const o={...orb,t:orb.t.clone()},walk=W.on;if(walk)exitWalk();if(B.on)exitBuild();
     if(await openEntry(id)){orb=o;dirty=true}}}
   await syPut('s:'+id,st);
  }else if(!st||st.dv!==q.dv){st={dv:q.dv,map:st?.map};await syPut('s:'+id,st)}
+ if(q&&live){const cr=SY.R[k],a=q.nt||0,b=cr.nt||0;
+  if(a>b)await setDoc(k,{...cr,name:q.name,nt:a});
+  else if(b>a){if(id===LIB.id&&(!syIdle()||asPending())){SY.again=true;return}
+   await renameBuild(id,cr.name,b);if($('lib').style.display==='grid')renderLib()}}
  // marks
  if(id===LIB.id&&(!syIdle()||asPending())){SY.again=true;return}
  const p=await syGet('p:'+id),was=canon(p?.prog),F=flat(JSON.parse(was)),
@@ -2282,7 +2316,7 @@ window.SITE={user:null,err:null};
    let prev=null;try{prev=localStorage.getItem('blockshop-uid')}catch(e){}
    if(prev&&prev!==u.uid){ // another person signed in on this browser: don't mix their builds with the previous ones
     AS.frozen=true;
-    try{await idb('readwrite',st=>st.clear());for(const k of Object.keys(localStorage))if(/^blockshop-(build|farm)/.test(k))localStorage.removeItem(k)}catch(e){}
+    try{await idb('readwrite',st=>st.clear());for(const k of Object.keys(localStorage))if(/^blockshop-(build|farm|bag)/.test(k))localStorage.removeItem(k)}catch(e){}
     localStorage.setItem('blockshop-uid',u.uid);location.reload();return}
    try{localStorage.setItem('blockshop-uid',u.uid)}catch(e){}
    ready(u)});
