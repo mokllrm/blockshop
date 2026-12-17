@@ -190,6 +190,8 @@ body,#top,#mat,#lay,#box,button{transition-property:background-color,color,box-s
 #pz,#pinfo{display:none}
 @media (min-width:821px) and (min-height:541px),(min-width:821px) and (pointer:fine){#top button{white-space:nowrap}}
 @media (min-width:821px) and (max-width:1420px){#top #zipb{white-space:normal}#top{gap:6px}}
+@media (min-width:821px) and (max-width:1200px){#top{flex-wrap:wrap!important;row-gap:8px}#top #zipb{white-space:nowrap}#top>b{flex:1 0 100%}#top>button,#top>.dd>button{padding-left:11px;padding-right:11px}}
+@media (min-width:821px) and (max-width:980px){#top{gap:5px!important}#top>button:not(.ic):not(#accB),#top>.dd>button:not(.ic){padding:8px 7px;font-size:12.5px;letter-spacing:-.2px}#top>#themesB{margin-left:0}#top>#accB{width:38px;height:38px}}
 body.building.plan #pz{display:flex;flex-direction:column;gap:8px;position:absolute;right:12px;bottom:12px;z-index:2}
 #pz button{font-size:20px;line-height:1;width:40px;height:40px;padding:0}
 body.building.plan #pinfo:not([hidden]){display:block;position:absolute;left:34px;bottom:12px;z-index:2;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px;max-width:calc(100% - 100px)}
@@ -262,7 +264,7 @@ body.building #tools,body.building .fl{display:none}
 .fl[hidden],.fl [hidden]{display:none}
 @keyframes fade{from{opacity:0}}
 .fl small{color:var(--mut);max-width:240px;margin:auto}
-.fl .st{display:flex;gap:8px;align-items:center;justify-content:center}
+.fl .st{display:flex;gap:8px;align-items:center;justify-content:center}.fl .st[hidden]{display:none}
 .fl .st .lb{flex:1;font-size:13px}
 .fl .st button{min-width:40px}
 .fl button.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
@@ -436,7 +438,7 @@ button.p:hover:not(:disabled){filter:brightness(1.07)}
  #top>b{order:-2}
  #top>button[data-ic],#top>.dd>button[data-ic]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:0!important;padding:6px 0!important;min-width:0;width:100%;height:50px;border-radius:14px;margin:0!important;flex:none}
  #top [data-ic]::before{content:attr(data-ic);font-size:18px;line-height:1.1}
- #top [data-ic]::after{content:attr(data-lb);font-size:9.5px;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap}
+ #top [data-ic]::after{content:attr(data-lb);font-size:9px;letter-spacing:-.25px;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap}
  #top>.dd{position:static;min-width:0;display:block}
  .menu{position:fixed!important;left:10px!important;right:10px!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;min-width:0!important;z-index:30}
  .menu button{padding:14px!important}
@@ -476,11 +478,15 @@ button.p:hover:not(:disabled){filter:brightness(1.07)}
  #bTools button::before{font-size:17px}
  #bDel::before{content:'🗑'}#bUndo::before{content:'↩'}
  body:not(.bdel) #bHint{display:none}
+ .menu{max-height:calc(100dvh - 20px);overflow-y:auto}
+ body.sheet #toast{position:fixed!important;top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
+ #bp .bn b{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
  #symP.fl:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(320px,calc(100% - 20px))}
  #symP.fl>b,#symP.fl>.st,#symP.fl>:not(button){grid-column:1/-1}
  #symP.fl>button{min-width:0;padding:8px 4px}
 }
 @media (orientation:landscape) and (max-height:540px) and (pointer:coarse){
+ #bp .bn b{font-size:16px}#bLayT{display:none}
  #app{grid-template-columns:minmax(0,1fr) minmax(270px,42%)!important;grid-template-rows:auto minmax(0,1fr)!important}
  #view{grid-column:1!important;grid-row:1/-1!important}
  #top{grid-column:2!important;grid-row:1!important}
@@ -563,6 +569,16 @@ const SH={stairs:'ступеньки',slab:'плита',fence:'забор',trapd
 const ALIAS={'shelves:spruce_shelf':'minecraft:spruce_shelf','diagonalfences:minecraft/acacia_fence':'minecraft:acacia_fence','biomesoplenty:dead_fence':'minecraft:pale_oak_fence','biomesoplenty:potted_red_maple_sapling':'minecraft:potted_cherry_sapling','biomesoplenty:potted_flowering_oak_sapling':'minecraft:potted_oak_sapling'};
 const short=n=>(ALIAS[n]||n).replace(/^minecraft:/,'');
 const D={
+'Войти через Google':['Увійти через Google','Sign in with Google'],
+'Потом':['Потім','Later'],
+'Постройки и отметки сохраняются в этот аккаунт':['Будівлі й позначки зберігаються в цей акаунт','Builds and marks are saved to this account'],
+'Войди, и постройки с отметками будут одинаковые на телефоне и на ноуте':['Увійди, і будівлі з позначками будуть однакові на телефоні й на ноуті','Sign in and your builds with marks will be the same on your phone and laptop'],
+'Браузер заблокировал окно входа. Разреши всплывающие окна и нажми ещё раз':['Браузер заблокував вікно входу. Дозволь спливні вікна й натисни ще раз','The browser blocked the sign-in window. Allow pop-ups and try again'],
+'Нет интернета, войти не получилось. Попробуй ещё раз':['Немає інтернету, увійти не вийшло. Спробуй ще раз','No internet, could not sign in. Try again'],
+'Не получилось войти, попробуй ещё раз':['Не вийшло увійти, спробуй ще раз','Could not sign in, try again'],
+'☁ Войди через Google, чтобы постройки сохранялись в аккаунт':['☁ Увійди через Google, щоб будівлі зберігалися в акаунт','☁ Sign in with Google to save your builds to your account'],
+'☁ Сохраняю…':['☁ Зберігаю…','☁ Saving…'],
+'☁ Сохранено в твоём аккаунте':['☁ Збережено у твоєму акаунті','☁ Saved to your account'],
 'Цвет':['Колір','Color'],
 'Назад':['Назад','Back'],'Вперёд':['Уперед','Forward'],'Закрыть':['Закрити','Close'],
 'Показать все блоки, любой формы':['Показати всі блоки, будь-якої форми','Show all blocks, any shape'],
@@ -935,6 +951,7 @@ function build(only){
  const{grid,size:[X,Y,Z],pal}=M;
  const meta=pal.map(p=>{if(p.name.endsWith(':air'))return null;const i=info(p.name),sp=special(p,i.kind),b=sp||boxes(p,i.kind),c=new THREE.Color(i.c);const tr=CLEAR.test(p.name);if(sp)return{b,c,tr,flat:false,t:null,solid:false};const flat=i.kind==='?'||(['entity','pot','bed','wall_banner','cross','box'].includes(i.kind)&&!names(texKey(p.name,false)).some(x=>real.has(x)));
   return{b,c,tr,flat,ax:{x:0,z:2}[p.props.axis]??1,t:flat?null:[slot(texKey(p.name,false)),slot(texKey(p.name,true))],solid:!b&&!tr&&!/glass|leaves|ice$|slime_block|honey_block|spawner|grate|mangrove_roots/.test(p.name)}});
+ const DM=document.documentElement.dataset.theme==='light'?[.68,.48]:[.45,.28];
  const full=[[0,0,0,1,1,1]],gone=B.on&&(B.cells.size||B.done.size)?(x,y,z)=>{if(B.cells.has(x+','+y+','+z))return true;const q=grid[(y*Z+z)*X+x];return q>=0&&B.done.has(y+'|'+pal[q].name)}:null,HL=B.on?B.hl:null;
  const chunk=(cx,cy,cz)=>{dropChunk(cx+','+cy+','+cz);
   const O={pos:[],col:[],uv:[],idx:[],fb:[],n:0},G={pos:[],col:[],uv:[],idx:[],fb:[],n:0},L={pos:[],col:[],uv:[],idx:[],fb:[],n:0};
@@ -942,7 +959,7 @@ function build(only){
   for(let y=y0;y<=y1;y++)for(let z=cz*CH;z<z1;z++)for(let x=cx*CH;x<x1;x++){
    const id=grid[(y*Z+z)*X+x];if(id<0)continue;const m=meta[id];if(!m)continue;
    const gh=!!gone?.(x,y,z),A=gh?G:m.tr?L:O,{pos,col,uv,idx,fb}=A;
-   let h=(x*73856093^y*19349663^z*83492791)>>>0;const j=.9+(h%100)/500,dim=B.on?(y<B.y?.45:1)*(HL&&pal[id].name!==HL?.28:1):1;
+   let h=(x*73856093^y*19349663^z*83492791)>>>0;const j=.9+(h%100)/500,dim=B.on?(y<B.y?DM[0]:1)*(HL&&pal[id].name!==HL?DM[1]:1):1;
    for(const bx of m.b||full)for(const[d,vs,s]of FACES){
     if(!m.b){const nx=x+d[0],ny=y+d[1],nz=z+d[2];
      if(nx>=0&&nx<X&&nz>=0&&nz<Z&&ny>=lo&&ny<=hi){const o=grid[(ny*Z+nz)*X+nx];if(o>=0&&meta[o]&&(meta[o].solid||o===id||(m.tr&&!m.b&&pal[o].name===pal[id].name))&&(gh||!gone?.(nx,ny,nz)))continue}}
@@ -960,7 +977,7 @@ function build(only){
  const nx=Math.ceil(X/CH),ny=Math.ceil(Y/CH),nz=Math.ceil(Z/CH);
  if(only){for(const k of only){const[a,b,c]=k.split(',').map(Number);if(a>=0&&b>=0&&c>=0&&a<nx&&b<ny&&c<nz)chunk(a,b,c)}}
  else{for(const k of[...chunks.keys()])dropChunk(k);for(let b=0;b<ny;b++)for(let c=0;c<nz;c++)for(let a=0;a<nx;a++)chunk(a,b,c)}
- built={lo,hi,dim:B.on,hl:HL,sig:doneSig()};mesh.updateMatrixWorld(true);
+ built={lo,hi,dim:dimK(),hl:HL,sig:doneSig()};mesh.updateMatrixWorld(true);
  AX.fillStyle='#fff';AX.fillRect(1023,1023,1,1);atlas.needsUpdate=true;dirty=true}
 function touched(cells){const s=new Set;for(const c of cells){const[x,y,z]=c,a=x>>5,b=y>>5,d=z>>5;s.add(a+','+b+','+d);
   if(!(x&31))s.add(a-1+','+b+','+d);if((x&31)===31)s.add(a+1+','+b+','+d);
@@ -969,7 +986,8 @@ function touched(cells){const s=new Set;for(const c of cells){const[x,y,z]=c,a=x
  return s}
 // visible layers changed: only the chunk rows that contain the moved edges need new faces
 const doneSig=()=>B.on?[...B.done].filter(k=>k.startsWith(B.y+'|')).sort().join():'';
-function relayer(){if(built.dim!==B.on||(built.sig||'')!==doneSig()||(built.hl||null)!==(B.on?B.hl:null))return build();
+function dimK(){return B.on&&document.documentElement.dataset.theme}
+function relayer(){if(built.dim!==dimK()||(built.sig||'')!==doneSig()||(built.hl||null)!==(B.on?B.hl:null))return build();
  const s=new Set,[X,,Z]=M.size;
  for(const[o,n]of[[built.lo,lo],[built.hi,hi]])if(o!==n)
   for(let b=(Math.min(o,n)-1)>>5;b<=(Math.max(o,n)+1)>>5;b++)for(let a=0;a*CH<X;a++)for(let c=0;c*CH<Z;c++)s.add(a+','+b+','+c);
@@ -1037,6 +1055,7 @@ cv.addEventListener('pointerdown',e=>{clearTimeout(LP);if(e.pointerType!=='touch
   if(bsStart(e.pointerId,h.cell,e.clientX,e.clientY,(x,y)=>cast({clientX:x,clientY:y})?.cell)){moved=99;navigator.vibrate?.(30)}},320)});
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>clearTimeout(LP));
 cv.style.webkitTouchCallout='none';
+{const mo=new MutationObserver(()=>placeToast());for(const q of document.querySelectorAll('#view .fl,#sel'))mo.observe(q,{attributes:true,attributeFilter:['hidden','style','class']});addEventListener('resize',()=>placeToast())}
 // a tap is handled on pointerup; without this the browser then sends a click to whatever just appeared under the finger
 for(const q of[cv,$('plan')])q.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 cv.onpointerdown=e=>{if(W.on){cv.setPointerCapture(e.pointerId);if(!W.drag)W.drag=[e.pointerId,e.clientX,e.clientY];
@@ -1064,7 +1083,16 @@ cv.addEventListener('pointermove',e=>{let show=false;
 cv.addEventListener('pointerleave',()=>{if(ghost.visible){ghost.visible=false;dirty=true}});
 cv.addEventListener('wheel',e=>{e.preventDefault();if(W.on)return;orb.d=Math.max(5,Math.min(2000,orb.d*Math.exp(e.deltaY*.001)));dirty=true},{passive:false});
 /* ---------- UI ---------- */
-function toast(t,back){const e=$('toast'),b=e.lastElementChild;e.firstElementChild.textContent=t;b.hidden=!back;b.onclick=()=>{e.style.display='none';step(hist,fut)};e.style.display='flex';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',4500)}
+function placeToast(){const e=$('toast');if(getComputedStyle(e).display==='none')return;
+ for(const k of['top','bottom'])e.style.removeProperty(k);
+ const r=e.getBoundingClientRect(),v=$('view').getBoundingClientRect();
+ for(const q of document.querySelectorAll('#view .fl,#sel')){if(q.hidden||!q.offsetParent)continue;const b=q.getBoundingClientRect();
+  if(!b.width||r.left>=b.right||r.right<=b.left||r.top>=b.bottom||r.bottom<=b.top)continue;
+  if(b.top-v.top>r.height+66){e.style.setProperty('top','auto','important');e.style.setProperty('bottom',(v.bottom-b.top+8)+'px','important')}
+  else if(v.bottom-b.bottom>r.height+70){e.style.setProperty('bottom','auto','important');e.style.setProperty('top',(b.bottom-v.top+8)+'px','important')}
+  else{e.style.setProperty('bottom','auto','important');e.style.setProperty('top','10px','important')}
+  return}}
+function toast(t,back){const e=$('toast'),b=e.lastElementChild;e.firstElementChild.textContent=t;b.hidden=!back;b.onclick=()=>{e.style.display='none';step(hist,fut)};e.style.display='flex';placeToast();clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',4500)}
 let tool='select',placeId='pink_wool';const picked=new Map,marks=new THREE.Group,ghost=new THREE.Mesh(new THREE.BoxGeometry(1.02,1.02,1.02),new THREE.MeshBasicMaterial({transparent:true,opacity:.35,depthWrite:false}));
 scene.add(marks,ghost);ghost.visible=false;
 const accent=()=>getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();
@@ -1532,7 +1560,7 @@ function list(){const L=$('list'),q=$('q').value.trim(),all=counts();L.textConte
 $('tabM').onclick=()=>{matTab='mat';list()};$('tabF').onclick=()=>{matTab='farm';list()};$('tabC').onclick=()=>{matTab='craft';$('q').value='';list()};
 let grew=false;
 function refresh(cells){layerLabels();$('undo').disabled=!hist.length;$('redo').disabled=!fut.length;select();
- if(cells&&!grew&&lo===built.lo&&hi===built.hi&&B.on===built.dim)build(touched(cells));else build();grew=false;list();drawSym();if(B.on)renderBuild()}
+ if(cells&&!grew&&lo===built.lo&&hi===built.hi&&dimK()===built.dim)build(touched(cells));else build();grew=false;list();drawSym();if(B.on)renderBuild()}
 const snap=()=>({pal:M.pal.map(p=>p.name),themed:new Map(M.themed)});
 function edit(from,to){unsaved=true;hist.push(snap());fut=[];for(const p of M.pal)if(p.name===from)p.name=to;refresh()}
 const at=(x,y,z)=>(y*M.size[2]+z)*M.size[0]+x;
@@ -1582,11 +1610,11 @@ function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){i
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
-const VER='17.12.2026 21:05',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
+const VER='17.12.2026 21:40',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
 const SUN=ICO('<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>'),MOON=ICO('<path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="currentColor"/>');
 function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='light'?MOON:SUN;$('verT').textContent=VER.startsWith('__')?'':T('Обновление от ')+VER;$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
 {let t=null;try{t=localStorage.getItem('blockshop-theme')}catch(e){}setTheme(t==='light'?'light':'dark')}
-$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
+$('theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');if(B.on)relayer()};
 $('texb').onclick=()=>$('tex').click();
 $('zipb').onclick=()=>$('zip').click();
 $('zip').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await loadZip(f)};
@@ -1624,7 +1652,7 @@ function setAcc(a){const R=document.documentElement;if(a)R.dataset.acc=a;
  if(picked.size)drawMarks();dirty=true}
 $('accs').onclick=e=>{e.stopPropagation();const a=e.target.dataset.a;if(!a)return;try{localStorage.setItem('blockshop-acc',a);localStorage.setItem('blockshop-acc-t',Date.now())}catch(x){}setAcc(a);window.onAccPick?.()};
 try{setAcc(localStorage.getItem('blockshop-acc'))}catch(x){}
-function setLang(l){lang=LI[l]===undefined?'ru':l;try{localStorage.setItem('blockshop-lang',lang)}catch(e){}
+function setLang(l){lang=LI[l]===undefined?'ru':l;try{window.SITE?.paint?.();syStat(SY.st)}catch(e){}try{localStorage.setItem('blockshop-lang',lang)}catch(e){}
  document.documentElement.lang=lang;document.title=T('Блочная мастерская');
  for(const[f,ru]of orig)f(T(ru));
  for(const b of $('langs').children)b.classList.toggle('on',b.dataset.l===lang);
@@ -1814,7 +1842,7 @@ function doneCounts(){const m=new Map,[X,Y,Z]=M.size;
  return m}
 $('bDel').onclick=()=>{B.del=!B.del;if(B.del)B.hl=null;renderBuild()};
 $('bUndo').onclick=bUndo;
-function enterBuild(){B.saved={lo,hi,single:$('single').checked,top:hi===M.size[1]-1};B.on=true;B.hl=null;B.del=false;B.ops=[];B.key=buildKey();
+function enterBuild(){B.fit='';B.fy=null;B.saved={lo,hi,single:$('single').checked,top:hi===M.size[1]-1};B.on=true;B.hl=null;B.del=false;B.ops=[];B.key=buildKey();
  B.done=new Set;B.cells=new Set;B.y=-1;try{let v=null;if(B.mem?.key===B.key)v=B.mem.v;else v=JSON.parse(localStorage.getItem(B.key));if(v){B.done=new Set(v.done);B.cells=new Set(v.cells||[]);B.y=v.y}}catch(e){}
  if(B.done.size){for(const k of B.done){const i=k.indexOf('|'),y=+k.slice(0,i);if(y>=0&&y<M.size[1])for(const c of layerCells(y,k.slice(i+1)))B.cells.add(c.join())}B.done.clear();saveBuild()}
  if(!(B.y>=0&&B.y<M.size[1]&&layerCounts(B.y).length)){const Y=M.size[1],was=B.y>=0&&B.y<Y?B.y:0;B.y=was;while(B.y<Y-1&&!layerCounts(B.y).length)B.y++;
@@ -1837,10 +1865,12 @@ function renderBuild(){
  $('bProg').textContent=total&&done===total?T('Постройка готова!'):T('Построено ')+done+T(' из ')+total+' ('+Math.floor(total?done/total*100:0)+'%)';
  $('bagB').textContent='🎒 '+T('Взять с собой');
  for(const b of $('bModes').children)b.classList.toggle('on',b.dataset.m===B.mode);
- {const k=B.mode==='3d'&&mobile()?B.y+'|'+buildKey():'';if(k&&k!==B.fit){const cs=layerCells(B.y);if(cs.length){
+ {const ph=mobile(),k=B.mode==='3d'?(ph?B.y+'|':'')+buildKey():'';
+ if(k&&k===B.fit&&!ph&&B.fy!=null&&B.fy!==B.y){orb.t.y+=B.y-B.fy;dirty=true}
+ if(k&&k!==B.fit){const cs=layerCells(B.y);if(cs.length){
    let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[x,,z]of cs){if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z}
-   orb.t.set((x0+x1+1)/2,B.y+.5,(z0+z1+1)/2);orb.d=Math.max(12,Math.max(x1-x0,z1-z0)*2.3);orb.e=1;dirty=true}}
-  B.fit=k}
+   orb.t.set((x0+x1+1)/2,B.y+.5,(z0+z1+1)/2);orb.d=Math.max(12,Math.max(x1-x0,z1-z0)*(ph?2.3:2.6));orb.e=ph?1:.75;dirty=true}}
+  B.fit=k;B.fy=B.y}
  const E=$('bList');E.textContent='';
  for(const[name,c]of L){const key=B.y+'|'+name,g=got(key,c),r=el('div','br'+(g===c?' ok':'')+(B.hl===name?' hl':''));r.dataset.n=name;
   const t=el('button','n');t.append(el('b',null,info(name).ru),el('small',null,g&&g<c?g+T(' из ')+c:c+T(' шт')));t.onclick=()=>{B.hl=B.hl===name?null:name;renderBuild()};
@@ -2067,6 +2097,7 @@ function mcstructure(){const[X,Y,Z]=M.size,out=[],seen=new Map,map=M.pal.map(p=>
 function mobLabels(){const set=(q,i,l)=>{const e=document.querySelector(q);if(e){e.dataset.ic=i;e.dataset.lb=T(l);e.setAttribute('title',T(l))}};
  set('#zipb','🖼','Текстуры');set('#themesB','🎨','Темы');set('#buildB','🔨','Стройка');set('#libB','🗂','Постройки');set('#open','📂','Открыть');set('#dlT','⬇️','Скачать')}
 mobLabels();new MutationObserver(mobLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(ms=>{for(const m of ms){const e=m.target;if(!e.classList?.contains('menu')||e.hidden||mobile())continue;e.style.right='';const r=e.getBoundingClientRect();if(r.left<8)e.style.right=(r.left-8)+'px'}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
 const mobile=()=>matchMedia('(max-width:820px),(orientation:landscape) and (max-height:540px) and (pointer:coarse)').matches;
 function sheet(on){on=on&&mobile()&&!B.on;document.body.classList.toggle('sheet',on);$('sheetB').firstElementChild.textContent=T(on?'свернуть':'развернуть список')}
 $('sheetB').onclick=()=>sheet(!document.body.classList.contains('sheet'));
@@ -2199,6 +2230,11 @@ async function renameBuild(id,name,nt){
 $('libB').onclick=async()=>{if(!AS.ok){toast(T('В этом браузере список построек недоступен'));return}
  await asFlush();await renderLib();$('lib').style.display='grid'};
 $('libX').onclick=()=>$('lib').style.display='none';
+// Esc closes whatever is on top: a menu, then a window
+addEventListener('keydown',e=>{if(e.key!=='Escape'||W.on)return;if(e.target.closest?.('#lgrid input'))return;
+ const m=[...document.querySelectorAll('.menu,#accM')].find(x=>!x.hidden);
+ if(m){m.hidden=true;e.stopImmediatePropagation();e.preventDefault();return}
+ for(const id of['themes','lib'])if(getComputedStyle($(id)).display!=='none'){$(id).style.display='none';e.stopImmediatePropagation();e.preventDefault();return}},true);
 $('lib').onclick=e=>{if(e.target===$('lib'))$('lib').style.display='none'};
 $('libNew').onclick=()=>$('file').click();
 // ---- sync between her devices: private per-person rows in the artifact's db, IndexedDB stays the local copy
@@ -2387,7 +2423,7 @@ window.SITE={user:null,err:null};
    onSnapshot:(a,b)=>c.onSnapshot({includeMetadataChanges:true},a,b)}}}}};
  SITE.login=async()=>{try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider)}catch(e){
   if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return;
-  toast(e.code==='auth/popup-blocked'?'Браузер заблокировал окно входа. Разреши всплывающие окна и нажми ещё раз':'Не получилось войти: '+(e.code||e.message))}};
+  toast(T(e.code==='auth/popup-blocked'?'Браузер заблокировал окно входа. Разреши всплывающие окна и нажми ещё раз':e.code==='auth/network-request-failed'?'Нет интернета, войти не получилось. Попробуй ещё раз':'Не получилось войти, попробуй ещё раз'));console.warn(e)}};
  addEventListener('DOMContentLoaded',()=>{
   const st=document.createElement('style');
   st.textContent=`#toast{z-index:70!important}
@@ -2401,7 +2437,7 @@ window.SITE={user:null,err:null};
   $('top').append(b);
   const m=document.createElement('div');m.id='accM';m.hidden=true;
   const nm=document.createElement('b'),em=document.createElement('span'),ok=document.createElement('span'),out=document.createElement('button');
-  em.className=ok.className='mut';ok.textContent='Постройки и отметки сохраняются в этот аккаунт';ok.style.fontSize='12px';out.textContent='Выйти';
+  em.className=ok.className='mut';ok.style.fontSize='12px';
   m.append(nm,em,ok,out);document.body.append(m);
   out.onclick=()=>{m.hidden=true;firebase.auth().signOut()};
   b.onclick=e=>{e.stopPropagation();if(!SITE.user)return SITE.login();
@@ -2409,12 +2445,14 @@ window.SITE={user:null,err:null};
   addEventListener('click',e=>{if(!m.contains(e.target))m.hidden=true});
   const w=document.createElement('div');w.id='siteW';
   w.style.cssText='position:fixed;inset:0;z-index:60;background:#000b;display:none;place-items:center;padding:16px';
-  w.innerHTML='<div style="background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;max-width:340px;display:flex;flex-direction:column;gap:12px;text-align:center"><b style="font-size:20px">Блочная мастерская</b><span class="mut">Войди, и постройки с отметками будут одинаковые на телефоне и на ноуте</span><button class="p" id="siteIn">Войти через Google</button><button id="siteNo">Потом</button></div>';
+  w.innerHTML='<div style="background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;max-width:340px;display:flex;flex-direction:column;gap:12px;text-align:center"><b style="font-size:20px" id="siteT"></b><span class="mut" id="siteH"></span><button class="p" id="siteIn"></button><button id="siteNo"></button></div>';
   document.body.append(w);
   $('siteIn').onclick=SITE.login;
   $('siteNo').onclick=()=>{w.style.display='none';try{localStorage.setItem('blockshop-later','1')}catch(e){}};
   SITE.paint=()=>{const u=SITE.user;b.textContent='';m.hidden=true;
-   const t=u?(u.displayName||u.email||'?'):'';b.title=u?(u.email||t):'Войти через Google';b.setAttribute('aria-label',b.title);
+   ok.textContent=T('Постройки и отметки сохраняются в этот аккаунт');out.textContent=T('Выйти');
+   $('siteT').textContent=T('Блочная мастерская');$('siteH').textContent=T('Войди, и постройки с отметками будут одинаковые на телефоне и на ноуте');$('siteIn').textContent=T('Войти через Google');$('siteNo').textContent=T('Потом');
+   const t=u?(u.displayName||u.email||'?'):'';b.title=u?(u.email||t):T('Войти через Google');b.setAttribute('aria-label',b.title);
    const letter=()=>{b.textContent=u?t[0].toUpperCase():'👤'};
    if(u&&u.photoURL){const i=document.createElement('img');i.alt='';i.referrerPolicy='no-referrer';i.onerror=letter;i.src=u.photoURL;b.append(i)}else letter();
    b.classList.toggle('p',!u);nm.textContent=t;em.textContent=u?u.email||'':'';
