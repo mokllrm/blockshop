@@ -41,7 +41,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <div class="menu" id="set" hidden><b id="langT">Язык</b><div id="langs"><button data-l="uk">Укр</button><button data-l="ru">Рус</button><button data-l="en">Eng</button></div>
 <button id="zip2">Текстуры из .zip</button><button id="texb">Текстуры из папки</button>
 <b id="accT">Цвет</b><div id="accs"><button data-a="pink" style="--c:#f28ab2" aria-label="pink"></button><button data-a="lavender" style="--c:#8b5bd0" aria-label="lavender"></button><button data-a="blue" style="--c:#5b9be6" aria-label="blue"></button><button data-a="mint" style="--c:#5fc9a3" aria-label="mint"></button><button data-a="peach" style="--c:#f3a171" aria-label="peach"></button></div>
-<b id="ctrlT">Управление</b><div class="keys"><span>WASD: летать</span><span>Пробел / Shift: вверх / вниз</span><span>Мышь: крутить, колёсико: зум</span><span>Правая кнопка: двигать</span></div></div></div></div>
+<b id="ctrlT">Управление</b><div class="keys" id="touchH"></div><div class="keys" id="deskH"><span>WASD: летать</span><span>Пробел / Shift: вверх / вниз</span><span>Мышь: крутить, колёсико: зум</span><span>Правая кнопка: двигать</span></div></div></div></div>
 <div id="view"><div id="toast"><span></span><button hidden>Вернуть</button></div>
 <div id="hist"><button id="undo" class="ic" disabled title="Назад (Ctrl+Z)" aria-label="Назад">↶</button><button id="redo" class="ic" disabled title="Вперёд (Ctrl+Shift+Z)" aria-label="Вперёд">↷</button></div>
 <button id="reset" class="ic" title="Показать постройку целиком" aria-label="Показать постройку целиком">⌖</button>
@@ -75,9 +75,10 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <div class="bar"><i id="bBar"></i></div><div class="mut" id="bProg"></div>
 <div id="bModes"><button data-m="plan">План</button><button data-m="3d">3D</button></div>
 <div id="bTools"><button id="bDel">🗑 Удалять блоки</button><button id="bUndo">↩ Отменить</button></div><div class="mut" id="bHint"></div>
+<button id="bagB"></button>
 <div id="bList"></div>
 <button class="p" id="bDone">Слой готов, дальше →</button></div>
-<div id="mat"><div id="tabs"><button id="tabM" class="on"><span>Материалы</span> <span class="mut" id="cnt"></span></button><button id="tabF">⛏ <span>Фарм</span></button><button id="tabC">📖 <span>Крафты</span></button></div><input id="q" type="search" placeholder="Найти блок: шерсть, wool…"><div id="farmH" hidden><div class="bar"><i></i></div><small></small></div><div id="list"></div></div>
+<div id="mat"><button id="sheetB" type="button"><span></span></button><div id="tabs"><button id="tabM" class="on"><span>Материалы</span> <span class="mut" id="cnt"></span></button><button id="tabF">⛏ <span>Фарм</span></button><button id="tabC">📖 <span>Крафты</span></button></div><input id="q" type="search" placeholder="Найти блок: шерсть, wool…"><div id="farmH" hidden><div class="bar"><i></i></div><small></small></div><div id="list"></div></div>
 </div>
 <style>
 #pick{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:12px;z-index:5}
@@ -321,6 +322,22 @@ body.walking #view>*:not(canvas):not(#walkUI){display:none!important}
 #tabs{gap:6px}
 #tabs button{padding-left:6px;padding-right:6px;font-size:12.5px;min-width:0;flex:1 1 auto}
 #craft{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:12px;z-index:7}
+#bag{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:12px;z-index:7}
+#gbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;width:min(430px,calc(100vw - 24px));height:min(640px,calc(100vh - 24px));height:min(640px,calc(100dvh - 24px));display:flex;flex-direction:column;gap:12px;box-shadow:6px 6px 16px var(--dk);animation:pop2 .2s ease-out}
+#ghead{display:flex;align-items:center;gap:10px}#ghead b{flex:1;font-size:18px}
+#grange{display:flex;flex-direction:column;gap:8px}
+.gstep{display:flex;align-items:center;gap:8px}.gstep span{width:64px;color:var(--mut);font-size:13px}
+.gstep button{width:44px;height:40px;padding:0;font-size:20px;flex:none}
+.gstep input{flex:1;min-width:0;text-align:center;font:inherit;font-weight:700;font-size:16px;color:inherit;background:var(--line);border:0;border-radius:12px;height:40px;-moz-appearance:textfield;appearance:textfield}
+.gstep input::-webkit-inner-spin-button{display:none}
+#gchips{display:flex;flex-wrap:wrap;gap:6px}#gchips button{flex:1 1 40%;font-size:12.5px;padding:8px 6px}
+#gsum{padding:10px 12px;border-radius:14px;background:var(--line);font-size:13.5px;line-height:1.4}
+#gsum b{display:block;font-size:15px}#gsum.over b{color:#e5484d}
+#glist{flex:1;min-height:60px;overflow:auto;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}
+#glist .row{display:flex;align-items:center;gap:10px;padding:8px}
+#glist .row .n{flex:1}#glist .row.got{opacity:.42}
+#glist input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+#bagB{flex:none}
 #cbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;width:min(430px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:14px;box-shadow:6px 6px 16px var(--dk);animation:pop2 .2s ease-out}
 #chead{display:flex;align-items:center;gap:10px}
 #chead b{flex:1;text-align:center}
@@ -420,8 +437,29 @@ button.p:hover:not(:disabled){filter:brightness(1.07)}
  #app{height:100dvh}
 }
 </style>
+<style>
+#sheetB,#touchH{display:none}
+@media (max-width:820px){
+ #sheetB{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none;padding:0 0 4px!important;margin:-6px 0 -2px;background:none!important;box-shadow:none!important;border:0!important;color:var(--mut);font-size:11px;min-height:30px;width:100%}
+ #sheetB::before{content:'';width:42px;height:5px;border-radius:3px;background:var(--mut);opacity:.5}
+ body.sheet #mat{position:fixed;left:8px;right:8px;top:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4}
+ #sel{left:8px!important;right:8px!important;transform:none!important;width:auto!important;max-width:none!important;z-index:4;animation:fade .15s ease-out!important}
+ #toast{pointer-events:none}#toast button{pointer-events:auto}
+ #toast{bottom:auto!important;top:56px!important;width:max-content!important;max-width:calc(100% - 24px)!important;z-index:8!important}
+ .fl{max-height:calc(100% - 124px);overflow-y:auto}
+ #pasteP.fl{max-height:calc(100% - 124px)}
+ body.building #top{display:none!important}
+ body.building #app{grid-template-rows:minmax(0,54%) minmax(0,1fr)!important}
+ body.building #bp{padding:12px 12px 0!important}
+ #bDone{position:sticky;bottom:0;z-index:2;flex:none;margin-bottom:10px}
+ #list button,#list .ic{min-height:40px}
+}
+@media (max-width:820px) and (pointer:coarse){#touchH{display:grid;gap:4px}#deskH{display:none!important}}
+</style>
 <div id="lib"><div id="lbox"><div class="bh"><b id="libT">Мои постройки</b><button id="libX">Закрыть</button></div><div id="syS" class="mut" style="font-size:12px"></div><div id="lgrid"></div><button class="p" id="libNew">+ Открыть файл</button></div></div>
 <div id="themes"><div id="tbox"><b id="tT">Темы</b><div class="mut" id="tH">На картинках твоя постройка в каждой теме. Нажми, какая нравится.</div><div id="tgrid"></div><button id="tclose">Отмена</button></div></div>
+<div id="bag"><div id="gbox"><div id="ghead"><b id="gT"></b><button class="ic" id="gX">✕</button></div>
+<div id="grange"></div><div id="gchips"></div><div id="gsum"></div><div id="glist"></div></div></div>
 <div id="pick"><div id="box"><b id="ptitle"></b><div class="mut" id="phint"></div><button id="pall" hidden></button><input id="pq" placeholder="Поиск: розовый, pink, cherry…"><div id="grid"></div><button id="pclose">Отмена</button></div></div>
 <script>/**
  * @license
@@ -542,6 +580,11 @@ const D={
 'Стройка':['Будівництво','Build mode'],'Выйти':['Вийти','Exit'],
 'Слой':['Шар','Layer'],'Предыдущий слой':['Попередній шар','Previous layer'],'Следующий слой':['Наступний шар','Next layer'],
 'План':['План','Plan'],
+'свернуть':['згорнути','collapse'],'развернуть список':['розгорнути список','expand the list'],
+'Один палец: крутить':['Один палець: крутити','One finger: rotate'],
+'Два пальца: зум и двигать':['Два пальці: зум і рухати','Two fingers: zoom and move'],
+'Тап по блоку: выбрать':['Тап по блоку: вибрати','Tap a block: select'],
+'В стройке зажать блок: построила':['У будові затиснути блок: побудувала','In build mode hold a block: mark as built'],
 '☁ Телефон и ноут синхронизированы':['☁ Телефон і ноут синхронізовані','☁ Phone and laptop are in sync'],
 '☁ Синхронизирую…':['☁ Синхронізую…','☁ Syncing…'],
 '☁ Нет связи, попробую ещё раз':['☁ Немає звʼязку, спробую ще раз','☁ Offline, will retry'],
@@ -552,7 +595,8 @@ const D={
 'Текстуры':['Текстури','Textures'],'Темы':['Теми','Themes'],'Стройка':['Будова','Build'],'Постройки':['Споруди','Builds'],'Открыть':['Відкрити','Open'],'Скачать':['Скачати','Download'],
 '🗂 Постройки':['🗂 Споруди','🗂 Builds'],'Мои постройки':['Мої споруди','My builds'],'Закрыть':['Закрити','Close'],'+ Открыть файл':['+ Відкрити файл','+ Open a file'],
 'Приблизить':['Наблизити','Zoom in'],'Отдалить':['Віддалити','Zoom out'],'Показать целиком':['Показати повністю','Fit to screen'],
-'Тап: выделить блок. Зажать: построила, блок станет прозрачным':['Тап: виділити блок. Затиснути: збудувала, блок стане прозорим','Tap: highlight a block. Hold: placed it, the block turns see-through'],
+'Взять с собой':['Взяти з собою','What to bring'],'со слоя':['з шару','from'],'по слой':['по шар','to'],'этот слой':['цей шар','this layer'],'10 слоёв':['10 шарів','10 layers'],'сколько влезет за раз':['скільки влізе за раз','as much as fits'],'до самого верха':['до самого верху','to the top'],'Влезет за раз':['Влізе за раз','Fits in one trip'],'За раз не влезет':['За раз не влізе','Won’t fit in one trip'],'Тут уже всё построено':['Тут уже все збудовано','Everything here is built already'],' или ':[' або ',' or '],
+'Тап: выделить блок. Зажми и веди по блокам: все станут построенными. С отмеченного: отметки снимаются':['Тап: виділити блок. Затисни і веди по блоках: усі стануть збудованими. З позначеного: позначки знімаються','Tap: highlight a block. Hold and drag over blocks to mark them built. Start on a marked one to unmark'],
 'Эта постройка у тебя уже есть, открыла с твоими отметками':['Ця споруда в тебе вже є, відкрила з твоїми позначками','You already have this build, opened it with your marks'],
 'построено ':['збудовано ','built '],'ещё не начата':['ще не почата','not started'],
 'Эта постройка не открылась':['Ця споруда не відкрилася','This build did not open'],
@@ -947,21 +991,24 @@ const cv=rd.domElement,pts=new Map;let moved=0,pd=0;
 cv.oncontextmenu=e=>e.preventDefault();
 let LP=0;
 cv.addEventListener('pointerdown',e=>{clearTimeout(LP);if(e.pointerType!=='touch'||!B.on||W.on)return;
- LP=setTimeout(()=>{if(pts.size!==1||moved>12||!B.on||B.del)return;const h=cast(e);if(!h)return;moved=99;bAct(h.cell,true);navigator.vibrate?.(30)},450)});
+ LP=setTimeout(()=>{const p=pts.get(e.pointerId);if(pts.size!==1||!p||Math.hypot(p[0]-e.clientX,p[1]-e.clientY)>10||!B.on||B.del||BS)return;const h=cast(e);if(!h||!h.cell)return;
+  if(bsStart(e.pointerId,h.cell,e.clientX,e.clientY,(x,y)=>cast({clientX:x,clientY:y})?.cell)){moved=99;navigator.vibrate?.(30)}},320)});
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>clearTimeout(LP));
 cv.style.webkitTouchCallout='none';
 cv.onpointerdown=e=>{if(W.on){cv.setPointerCapture(e.pointerId);if(!W.drag)W.drag=[e.pointerId,e.clientX,e.clientY];
   if(e.pointerType==='mouse'&&!document.pointerLockElement){try{cv.requestPointerLock()?.catch?.(()=>{})}catch(x){}}return}
  ghost.visible=false;cv.setPointerCapture(e.pointerId);
+ if(BS)bsEnd();
  if(stroke){strokeEnd(true)}else if(strokeStart(e))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;pd=0};
 cv.onpointermove=e=>{if(W.on){const d=W.drag;if(d&&d[0]===e.pointerId){if(!document.pointerLockElement)look(e.clientX-d[1],e.clientY-d[2],.005);d[1]=e.clientX;d[2]=e.clientY}return}
  if(stroke&&e.pointerId===stroke.id){strokeMove(e);return}
+ if(BS&&e.pointerId===BS.id){pts.set(e.pointerId,[e.clientX,e.clientY]);bsMove(e.clientX,e.clientY);return}
  const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
  if(pts.size===2){const[a,b]=[...pts.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)orb.d*=pd/q;pd=q;moved=99;orb.t.y+=dy*orb.d/1600}
  else if(e.buttons&2||e.shiftKey){const s=orb.d/800;orb.t.x-=Math.cos(orb.a)*dx*s;orb.t.z+=Math.sin(orb.a)*dx*s;orb.t.y+=dy*s}
  else{orb.a-=dx*.008;orb.e=Math.max(-1.45,Math.min(1.45,orb.e+dy*.008))}dirty=true};
-cv.onpointercancel=e=>{W.drag=null;if(stroke)strokeEnd(true);pts.delete(e.pointerId)};
-cv.onpointerup=e=>{if(W.drag&&W.drag[0]===e.pointerId)W.drag=null;if(W.on)return;if(stroke&&e.pointerId===stroke.id){strokeEnd();return}pts.delete(e.pointerId);if(B.on){if(moved<=5&&!pts.size&&(e.button===0||e.button===2)){const h=cast(e);bAct(h&&h.cell,e.button===2)}return}if(moved>5||e.button)return;clickBuild(e)};
+cv.onpointercancel=e=>{W.drag=null;if(BS&&e.pointerId===BS.id)bsEnd();if(stroke)strokeEnd(true);pts.delete(e.pointerId)};
+cv.onpointerup=e=>{if(W.drag&&W.drag[0]===e.pointerId)W.drag=null;if(W.on)return;if(BS&&e.pointerId===BS.id)bsEnd();if(stroke&&e.pointerId===stroke.id){strokeEnd();return}pts.delete(e.pointerId);if(B.on){if(moved<=5&&!pts.size&&(e.button===0||e.button===2)){const h=cast(e);bAct(h&&h.cell,e.button===2)}return}if(moved>5||e.button)return;clickBuild(e)};
 cv.addEventListener('pointermove',e=>{let show=false;
  if(tool==='paste'&&clip&&!B.on&&!W.on&&!pts.size&&e.pointerType==='mouse')pasteShow(cast(e));
  if(tool==='add'&&!B.on&&!pts.size&&e.pointerType==='mouse'){const h=cast(e);if(h){ghost.position.set(h.place[0]+.5,h.place[1]+.5,h.place[2]+.5);ghost.material.color.set(accent());show=true}}
@@ -1219,11 +1266,12 @@ function drawSym(){for(const m of symG.children)m.geometry.dispose();symG.clear(
  const m=M?M.sym.mode:0;$('symB').classList.toggle('on',!!m);
  for(const b of document.querySelectorAll('[data-sym]'))b.classList.toggle('on',+b.dataset.sym===m);
  for(const d of document.querySelectorAll('#symP [data-ax]'))d.hidden=!(m&(d.dataset.ax==='x'?1:2))}
-$('symB').onclick=e=>{if(e.detail)$('symB').blur();$('symP').hidden=!$('symP').hidden;if(!$('symP').hidden){$('brushP').hidden=true;$('fillP').hidden=true;clearSel()}else fillUI();drawSym()};
+$('symB').onclick=e=>{if(e.detail)$('symB').blur();hintOff();$('symP').hidden=!$('symP').hidden;if(!$('symP').hidden){$('brushP').hidden=true;$('fillP').hidden=true;clearSel()}else fillUI();drawSym()};
 for(const b of document.querySelectorAll('[data-sym]'))b.onclick=()=>{M.sym.mode=+b.dataset.sym;drawSym();drawBox();if(!M.sym.mode){$('symP').hidden=true;fillUI()}};
 for(const d of document.querySelectorAll('#symP [data-ax]'))for(const b of d.querySelectorAll('button'))b.onclick=()=>{M.sym['c'+d.dataset.ax]+=+b.dataset.d;drawSym();drawBox()};
 for(const b of document.querySelectorAll('[data-size]')){b.classList.toggle('on',+b.dataset.size===brushSize);b.onclick=()=>{brushSize=+b.dataset.size;for(const x of document.querySelectorAll('[data-size]'))x.classList.toggle('on',x===b)}}
-function setTool(t){tool=t;for(const b of document.querySelectorAll('[data-tool]'))b.classList.toggle('on',b.dataset.tool===t);
+function hintOff(){const e=$('toast');if(e.firstElementChild.textContent===T('Веди по блокам, чтобы красить. Крутить: тяни за пустое место'))e.style.display='none'}
+function setTool(t){tool=t;hintOff();for(const b of document.querySelectorAll('[data-tool]'))b.classList.toggle('on',b.dataset.tool===t);
  $('slotB').hidden=!['add','brush','fill'].includes(t);ghost.visible=false;box=null;$('symP').hidden=true;$('brushP').hidden=t!=='brush';
  if(['add','brush','fill'].includes(t)){clearSel();showSlot()}
  $('pasteP').hidden=t!=='paste';$('pasteGo').hidden=true;pasteHit=null;pasteG.visible=false;if(t==='paste'){clearSel();pasteBuild()}
@@ -1315,7 +1363,7 @@ function swatchCss(name){const s=el('span'),i=info(name);
   s.style.background='url('+c.toDataURL()+') center/cover';s.style.imageRendering='pixelated'}
  else s.style.background=i.c;return s.style.cssText}
 let matTab='mat';
-function farmItems(){const c=new Map,pc=new Int32Array(M.pal.length);for(const id of M.grid)if(id>=0)pc[id]++;
+function farmItems(pc){const c=new Map;if(!pc){pc=new Int32Array(M.pal.length);for(const id of M.grid)if(id>=0)pc[id]++}
  const add=(k,n)=>n&&c.set(k,(c.get(k)||0)+n);
  M.pal.forEach((p,i)=>{let n=pc[i];if(!n)return;const q=p.props,[ns,id0]=p.name.includes(':')?p.name.split(':'):['minecraft',p.name];let id=id0;
   if(ns!=='minecraft'){if(q.half==='upper')return;add(p.name,n);return}
@@ -1620,6 +1668,70 @@ function bAct(c,right,drag){
   const on=!B.cells.has(k);B.ops.push({cells:[c],on});markCells([c],on);return}
  if(B.del)return bDelete(c);
  const n=M.pal[id].name;B.hl=B.hl===n?null:n;renderBuild();if(B.hl)toast(info(n).ru)}
+// ---- touch: hold, then drag over blocks to mark (or unmark) them in one go
+let BS=null;
+function bsAdd(c){const o=BS;if(!c||c[1]!==o.y)return false;
+ const id=cellAt(c);if(empty(id))return false;
+ const n=M.pal[id].name;if(B.hl&&n!==B.hl)return false;
+ if(o.on===null)o.on=!isDone(c);
+ const k=c.join();if(o.seen.has(k))return true;o.seen.add(k);
+ const dk=c[1]+'|'+n;
+ if(B.done.has(dk)){if(o.on)return true;B.done.delete(dk);for(const q of layerCells(c[1],n))B.cells.add(q.join())}
+ if(B.cells.has(k)!==o.on)o.pend.push(c);
+ return true}
+function bsFlush(){const o=BS;if(!o||!o.pend.length)return;const p=o.pend.splice(0);o.cells.push(...p);markCells(p,o.on);
+ let e=$('bsPill');if(!e){e=el('div');e.id='bsPill';e.style.cssText='position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;padding:8px 16px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;pointer-events:none;box-shadow:0 4px 14px #0005';$('view').append(e)}
+ e.textContent=(o.on?'✓ ':'✕ ')+o.cells.length;e.hidden=false}
+function bsStart(id,c,x,y,at){BS={id,on:null,cells:[],seen:new Set,pend:[],at,y:c[1],px:x,py:y,raf:0,plan:B.mode!=='3d'};
+ if(!bsAdd(c)){BS=null;return false}
+ bsFlush();BS.raf=requestAnimationFrame(bsTick);return true}
+function bsMove(x,y){const o=BS,n=Math.max(1,Math.ceil(Math.hypot(x-o.px,y-o.py)/4));
+ for(let i=1;i<=n;i++)bsAdd(o.at(o.px+(x-o.px)*i/n,o.py+(y-o.py)*i/n));
+ o.px=x;o.py=y}
+function bsTick(){const o=BS;if(!o)return;
+ if(!B.on||B.y!==o.y){bsEnd();return}
+ if(o.plan&&PV.z>1){const r=$('plan').getBoundingClientRect(),m=34,f=(v,a,b)=>v<a+m?Math.min(1,(a+m-v)/m):v>b-m?-Math.min(1,(v-b+m)/m):0,
+  dx=f(o.px,r.left+RW,r.right)*5,dy=f(o.py,r.top+RW,r.bottom)*5;
+  if(dx||dy){PV.x+=dx;PV.y+=dy;drawPlan();bsAdd(o.at(o.px,o.py))}}
+ bsFlush();o.raf=requestAnimationFrame(bsTick)}
+function bsEnd(){const o=BS;if(!o)return;cancelAnimationFrame(o.raf);bsFlush();BS=null;
+ if(o.cells.length){B.ops.push({cells:o.cells,on:o.on,y:o.y});$('bUndo').disabled=false}
+ const e=$('bsPill');if(e)e.hidden=true}
+// ---- what to carry for the chosen layers: only blocks that are not built yet
+const WSL=[['слот','слота','слотов'],['слот','слоти','слотів'],'slot'],WTR=[['ходка','ходки','ходок'],['ходка','ходки','ходок'],'trip'];
+const BAG={a:0,b:0,took:new Set};
+function bagItems(a,b){const[X,,Z]=M.size,pc=new Int32Array(M.pal.length);
+ for(let y=a;y<=b;y++)for(let z=0;z<Z;z++)for(let x=0;x<X;x++){const id=M.grid[(y*Z+z)*X+x];if(id>=0&&!M.pal[id].name.endsWith(':air')&&!isDone([x,y,z]))pc[id]++}
+ return farmItems(pc)}
+const bagSlots=items=>items.reduce((t,[k,n])=>t+Math.ceil(n/stackOf(k)),0);
+function bagFit(a){let b=a;while(b+1<M.size[1]&&bagSlots(bagItems(a,b+1))<=36)b++;return b}
+function bagSet(a,b,from){const t=M.size[1]-1,cl=v=>Math.max(0,Math.min(t,Math.round(v)||0));a=cl(a);b=cl(b);
+ if(a>b){if(from==='b')a=b;else b=a}
+ BAG.a=a;BAG.b=b;BAG.took.clear();bagDraw()}
+function bagDraw(){
+ $('gT').textContent='🎒 '+T('Взять с собой');$('gX').setAttribute('aria-label',T('Закрыть'));
+ const R=$('grange');R.textContent='';
+ for(const[k,l]of[['a','со слоя'],['b','по слой']]){const r=el('div','gstep'),m=el('button',null,'−'),p=el('button',null,'+'),i=el('input');
+  i.type='number';i.inputMode='numeric';i.value=BAG[k]+1;i.id='g'+k;i.setAttribute('aria-label',T(l));
+  const go=v=>k==='a'?bagSet(v,BAG.b,k):bagSet(BAG.a,v,k);
+  m.onclick=()=>go(BAG[k]-1);p.onclick=()=>go(BAG[k]+1);i.onchange=()=>go(i.value-1);r.append(el('span',null,T(l)),m,i,p);R.append(r)}
+ const C=$('gchips');C.textContent='';
+ for(const[id,l,f]of[['gOne','этот слой',()=>bagSet(B.y,B.y)],['gTen','10 слоёв',()=>bagSet(B.y,B.y+9)],['gFit','сколько влезет за раз',()=>bagSet(B.y,bagFit(B.y))],['gAll','до самого верха',()=>bagSet(B.y,M.size[1]-1)]]){
+  const x=el('button',null,T(l));x.id=id;x.onclick=f;C.append(x)}
+ const items=bagItems(BAG.a,BAG.b),n=bagSlots(items),S=$('gsum');S.textContent='';S.classList.toggle('over',n>36);
+ if(!items.length)S.append(el('b',null,T('Тут уже всё построено')));
+ else if(n<=36)S.append(el('b',null,T('Влезет за раз')),el('span',null,plural(n,WSL)+T(' из ')+'36'));
+ else S.append(el('b',null,T('За раз не влезет')),el('span',null,plural(n,WSL)+': '+plural(Math.ceil(n/36),WTR)+T(' или ')+plural(Math.ceil(n/27),WSH)));
+ const L=$('glist');L.textContent='';
+ for(const[k,c]of items){const sn=short(k),red=k==='minecraft:redstone',nm=k.startsWith('minecraft:')&&SPECIAL[sn]?T(SPECIAL[sn]):info(red?'minecraft:redstone_wire':k).ru;
+  const r=el('label','row'),b=el('input');b.type='checkbox';b.checked=BAG.took.has(k);r.classList.toggle('got',b.checked);r.dataset.k=k;r.dataset.c=c;
+  b.onchange=()=>{b.checked?BAG.took.add(k):BAG.took.delete(k);r.classList.toggle('got',b.checked)};
+  const t=el('span','n',nm),st=stackOf(k);t.append(el('small',null,amount(c,st)+' · '+plural(Math.ceil(c/st),WSL)));
+  r.append(swatch(red?'minecraft:redstone_wire':k==='minecraft:water_bucket'?'minecraft:water':k==='minecraft:lava_bucket'?'minecraft:lava':k),t,b);L.append(r)}}
+$('bagB').onclick=()=>{BAG.a=BAG.b=B.y;BAG.took.clear();bagDraw();$('bag').style.display='grid'};
+$('gX').onclick=()=>$('bag').style.display='none';
+$('bag').onclick=e=>{if(e.target===$('bag'))$('bag').style.display='none'};
+addEventListener('keydown',e=>{if($('bag').style.display!=='grid')return;e.stopImmediatePropagation();if(e.key==='Escape')$('bag').style.display='none'},true);
 function doneCounts(){const m=new Map,[X,Y,Z]=M.size;
  for(const k of B.cells){const c=k.split(',').map(Number),id=cellAt(c);if(empty(id))continue;const q=c[1]+'|'+M.pal[id].name;m.set(q,(m.get(q)||0)+1)}
  return m}
@@ -1640,12 +1752,17 @@ function renderBuild(){
  const L=layerCounts(B.y);let total=0,done=0;
  const DC=doneCounts(),got=(k,c)=>B.done.has(k)?c:Math.min(c,DC.get(k)||0);
  document.body.classList.toggle('bdel',B.del);$('bDel').classList.toggle('on',B.del);$('bUndo').disabled=!B.ops.length;
- $('bHint').textContent=T(B.del?'Клацни по блоку, и он удалится из постройки':matchMedia('(pointer:coarse)').matches?'Тап: выделить блок. Зажать: построила, блок станет прозрачным':'Левая кнопка: выделить блок. Правая: построила, блок станет прозрачным');
+ $('bHint').textContent=T(B.del?'Клацни по блоку, и он удалится из постройки':matchMedia('(pointer:coarse)').matches?'Тап: выделить блок. Зажми и веди по блокам: все станут построенными. С отмеченного: отметки снимаются':'Левая кнопка: выделить блок. Правая: построила, блок станет прозрачным');
  const[X,Y,Z]=M.size;for(let y=0;y<Y;y++)for(const[n,c]of layerCounts(y)){total+=c;done+=got(y+'|'+n,c)}
  $('bY').textContent=(B.y+1)+' / '+Y;$('bR').max=Y-1;$('bR').value=B.y;
  $('bBar').style.width=(total?done/total*100:0)+'%';
  $('bProg').textContent=total&&done===total?T('Постройка готова!'):T('Построено ')+done+T(' из ')+total+' ('+Math.floor(total?done/total*100:0)+'%)';
+ $('bagB').textContent='🎒 '+T('Взять с собой');
  for(const b of $('bModes').children)b.classList.toggle('on',b.dataset.m===B.mode);
+ {const k=B.mode==='3d'&&mobile()?B.y+'|'+buildKey():'';if(k&&k!==B.fit){const cs=layerCells(B.y);if(cs.length){
+   let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[x,,z]of cs){if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z}
+   orb.t.set((x0+x1+1)/2,B.y+.5,(z0+z1+1)/2);orb.d=Math.max(12,Math.max(x1-x0,z1-z0)*2.3);orb.e=1;dirty=true}}
+  B.fit=k}
  const E=$('bList');E.textContent='';
  for(const[name,c]of L){const key=B.y+'|'+name,g=got(key,c),r=el('div','br'+(g===c?' ok':'')+(B.hl===name?' hl':''));r.dataset.n=name;
   const t=el('button','n');t.append(el('b',null,info(name).ru),el('small',null,g&&g<c?g+T(' из ')+c:c+T(' шт')));t.onclick=()=>{B.hl=B.hl===name?null:name;renderBuild()};
@@ -1728,11 +1845,12 @@ P.onpointerdown=e=>{
  if(e.button!==0)return;
  P.setPointerCapture(e.pointerId);PP.set(e.pointerId,loc(e));
  if(PP.size===1){const t=PT={moved:false,long:false,at:PP.get(e.pointerId),timer:0},c=planCell(e);
-  if(e.pointerType!=='mouse'&&c&&!B.del)t.timer=setTimeout(()=>{if(PT===t&&!t.moved&&PP.size===1&&B.on&&!empty(cellAt(c))){t.long=true;bAct(c,true);navigator.vibrate?.(30)}},450)}
- else if(PT){clearTimeout(PT.timer);PT.moved=true}};
+  if(e.pointerType!=='mouse'&&c&&!B.del)t.timer=setTimeout(()=>{if(PT===t&&!t.moved&&PP.size===1&&B.on&&!BS&&bsStart(e.pointerId,c,e.clientX,e.clientY,(x,y)=>planCell({clientX:x,clientY:y}))){t.long=true;navigator.vibrate?.(30)}},320)}
+ else if(PT){if(BS)bsEnd();clearTimeout(PT.timer);PT.moved=true}};
 P.onpointermove=e=>{
  if(e.pointerType==='mouse'&&!PP.size)planHover(planCell(e));
  if(PD&&e.pointerId===PD.id){bAct(planCell(e),true,PD);return}
+ if(BS&&e.pointerId===BS.id){PP.set(e.pointerId,loc(e));bsMove(e.clientX,e.clientY);return}
  const p=PP.get(e.pointerId);if(!p||!PT)return;const q=loc(e);
  if(PP.size===1){if(!PT.moved){if(Math.hypot(q[0]-PT.at[0],q[1]-PT.at[1])<(e.pointerType==='mouse'?5:10))return;PT.moved=true;clearTimeout(PT.timer);if(PT.long)return}
   if(PT.long)return;PV.x+=q[0]-p[0];PV.y+=q[1]-p[1];PP.set(e.pointerId,q);planSoon();return}
@@ -1741,6 +1859,7 @@ P.onpointermove=e=>{
  PV.x+=b[0]-a[0];PV.y+=b[1]-a[1];drawPlan();if(d(before)>0)planZoom(b[0],b[1],d(after)/d(before))};
 P.onpointerup=P.onpointercancel=e=>{
  if(PD&&e.pointerId===PD.id){if(PD.cells.length){B.ops.push({cells:PD.cells,on:PD.on});$('bUndo').disabled=false}PD=null;return}
+ if(BS&&e.pointerId===BS.id)bsEnd();
  if(!PP.delete(e.pointerId)||PP.size||!PT)return;
  const t=PT;PT=null;clearTimeout(t.timer);
  if(e.type==='pointerup'&&!t.moved&&!t.long)bAct(planCell(e),false)};
@@ -1751,6 +1870,27 @@ new ResizeObserver(()=>{if(B.on)drawPlan()}).observe($('view'));
 $('theme').addEventListener('click',()=>{if(B.on)drawPlan()});
 $('buildB').onclick=()=>B.on?exitBuild():enterBuild();
 $('bExit').onclick=exitBuild;
+{const touch=()=>matchMedia('(pointer:coarse)').matches;let wl=null,busy=false;
+ const awake=async()=>{const want=touch()&&B.on&&document.visibilityState==='visible';
+  if(busy)return;busy=true;
+  try{if(want&&(!wl||wl.released))wl=await navigator.wakeLock?.request('screen');
+   else if(!want&&wl){const x=wl;wl=null;await x.release()}}catch(x){}busy=false};
+ setInterval(awake,1500);document.addEventListener('visibilitychange',awake);
+ const shown=i=>$(i)&&$(i).style.display==='grid';
+ const open=()=>{const o=[];
+  if(W.on)o.push(exitWalk);
+  if(B.on)o.push(exitBuild);
+  if(document.body.classList.contains('sheet'))o.push(()=>sheet(false));
+  const m=[...document.querySelectorAll('.menu')].filter(x=>!x.hidden);if(m.length)o.push(()=>m.forEach(x=>x.hidden=true));
+  for(const i of['lib','themes','pick'])if(shown(i))o.push(()=>$(i).style.display='none');
+  if(shown('craft'))o.push(closeCraft);
+  if(shown('bag'))o.push(()=>$('bag').style.display='none');
+  return o};
+ let hd=history.state?.bs||0;
+ const sync=()=>{if(!touch())return;const d=open().length;while(hd<d)history.pushState({bs:++hd},'')};
+ document.addEventListener('click',()=>setTimeout(sync,80),true);
+ addEventListener('popstate',e=>{const was=hd;hd=e.state?.bs||0;if(!touch()||hd>=was)return;
+  const o=open();if(o.length)o.pop()();else history.back()})}
 $('bPrev').onclick=()=>goLayer(B.y-1,-1);$('bNext').onclick=()=>goLayer(B.y+1,1);
 $('bR').oninput=e=>goLayer(+e.target.value,1);
 for(const b of $('bModes').children)b.onclick=()=>{B.mode=b.dataset.m;renderBuild()};
@@ -1844,6 +1984,14 @@ function mcstructure(){const[X,Y,Z]=M.size,out=[],seen=new Map,map=M.pal.map(p=>
 function mobLabels(){const set=(q,i,l)=>{const e=document.querySelector(q);if(e){e.dataset.ic=i;e.dataset.lb=T(l);e.setAttribute('title',T(l))}};
  set('#zipb','🖼','Текстуры');set('#themesB','🎨','Темы');set('#buildB','🔨','Стройка');set('#libB','🗂','Постройки');set('#open','📂','Открыть');set('#dlT','⬇️','Скачать')}
 mobLabels();new MutationObserver(mobLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const mobile=()=>matchMedia('(max-width:820px)').matches;
+function sheet(on){on=on&&mobile()&&!B.on;document.body.classList.toggle('sheet',on);$('sheetB').firstElementChild.textContent=T(on?'свернуть':'развернуть список')}
+$('sheetB').onclick=()=>sheet(!document.body.classList.contains('sheet'));
+for(const i of['tabM','tabF','tabC'])$(i).addEventListener('click',()=>sheet(true));
+$('q').addEventListener('focus',()=>sheet(true));
+for(const i of['buildB','themesB','libB','open'])$(i).addEventListener('click',()=>sheet(false));
+function touchHelp(){const h=$('touchH');h.textContent='';for(const t of['Один палец: крутить','Два пальца: зум и двигать','Тап по блоку: выбрать','В стройке зажать блок: построила'])h.append(el('span',null,T(t)))}
+touchHelp();sheet(false);new MutationObserver(()=>{touchHelp();sheet(document.body.classList.contains('sheet'))}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 let dl=null;
 if(window.claude?.use)claude.use('downloads').then(d=>dl=d);
 async function save(filename,data){if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return true}
@@ -1930,7 +2078,7 @@ async function renderLib(){const G=$('lgrid');G.textContent='';
   const c=el('div','lc'+(q.id===LIB.id?' cur':''));c.dataset.id=q.id;
   const go=el('button','go'),im=el(q.thumb?'img':'span','pic');if(q.thumb){im.src=q.thumb;im.alt=''}
   const tx=el('span','tx');tx.append(el('b',null,q.name.replace(/(_edit)+$/,'').replace(/_/g,' ')),
-   el('small',null,(q.marked?T('построено ')+q.pct+'%':T('ещё не начата'))+' · '+new Date(q.t).toLocaleDateString(undefined,{day:'numeric',month:'short'})));
+   el('small',null,(q.marked?T('построено ')+q.pct+'%':T('ещё не начата'))+' · '+new Date(q.t).toLocaleDateString(lang,{day:'numeric',month:'short'})));
   go.append(im,tx);
   go.onclick=async()=>{$('lib').style.display='none';if(q.id===LIB.id)return;exitWalk();closeCraft();$('pick').style.display='none';
    if(!await openEntry(q.id))toast(T('Эта постройка не открылась'))};
@@ -1954,7 +2102,7 @@ $('lib').onclick=e=>{if(e.target===$('lib'))$('lib').style.display='none'};
 $('libNew').onclick=()=>$('file').click();
 // ---- sync between her devices: private per-person rows in the artifact's db, IndexedDB stays the local copy
 var SY={ready:false,db:null,col:null,ch:null,R:null,busy:false,again:false,dev:Math.random()+'',last:undefined,seen:0,st:''};
-function syStat(k){SY.st=k;$('syS').textContent=T({off:'☁ Синхрон работает, когда открываешь мастерскую по ссылке claude.ai',run:'☁ Синхронизирую…',ok:'☁ Телефон и ноут синхронизированы',err:'☁ Нет связи, попробую ещё раз'}[k])}
+function syStat(k){SY.st=k;$('syS').textContent=T({off:'☁ Войди через Google, чтобы постройки сохранялись в аккаунт',run:'☁ Сохраняю…',ok:'☁ Сохранено в твоём аккаунте',err:'☁ Нет связи, попробую ещё раз'}[k])}
 const syGet=k=>idb('readonly',st=>st.get(k)),syPut=(k,v)=>idb('readwrite',st=>st.put(v,k));
 function b64(u8){let t='';for(let i=0;i<u8.length;i+=32768)t+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(t)}
 const unb64=t=>{const r=atob(t),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u};
@@ -2127,18 +2275,36 @@ window.SITE={user:null,err:null};
   if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return;
   toast(e.code==='auth/popup-blocked'?'Браузер заблокировал окно входа. Разреши всплывающие окна и нажми ещё раз':'Не получилось войти: '+(e.code||e.message))}};
  addEventListener('DOMContentLoaded',()=>{
-  const b=document.createElement('button');b.id='siteB';b.className='p';
-  b.style.cssText='margin:2px 0;width:100%';
-  $('syS').after(b);
+  const st=document.createElement('style');
+  st.textContent=`#toast{z-index:70!important}
+  #accB{width:42px;height:42px;padding:0!important;border-radius:50%!important;overflow:hidden;display:grid;place-items:center;flex:none;font-size:17px}
+  #accB img{width:100%;height:100%;object-fit:cover;display:block}
+  #accM{position:fixed;z-index:55;min-width:230px;max-width:calc(100vw - 20px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:8px;box-shadow:6px 6px 16px var(--dk)}
+  #accM[hidden]{display:none}#accM span{overflow-wrap:anywhere}
+  @media (max-width:820px){#top>#accB{order:-1;justify-self:end;width:38px;height:38px}#top>#theme{justify-self:end}#top>#gear{order:0!important}#top>#zipb{order:9;grid-column:1/-1;flex-direction:row!important;height:38px!important;gap:8px!important}}`;
+  document.head.append(st);
+  const b=document.createElement('button');b.id='accB';
+  $('top').append(b);
+  const m=document.createElement('div');m.id='accM';m.hidden=true;
+  const nm=document.createElement('b'),em=document.createElement('span'),ok=document.createElement('span'),out=document.createElement('button');
+  em.className=ok.className='mut';ok.textContent='Постройки и отметки сохраняются в этот аккаунт';ok.style.fontSize='12px';out.textContent='Выйти';
+  m.append(nm,em,ok,out);document.body.append(m);
+  out.onclick=()=>{m.hidden=true;firebase.auth().signOut()};
+  b.onclick=e=>{e.stopPropagation();if(!SITE.user)return SITE.login();
+   const r=b.getBoundingClientRect();m.style.top=(r.bottom+8)+'px';m.style.right=Math.max(10,innerWidth-r.right)+'px';m.hidden=!m.hidden};
+  addEventListener('click',e=>{if(!m.contains(e.target))m.hidden=true});
   const w=document.createElement('div');w.id='siteW';
   w.style.cssText='position:fixed;inset:0;z-index:60;background:#000b;display:none;place-items:center;padding:16px';
   w.innerHTML='<div style="background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;max-width:340px;display:flex;flex-direction:column;gap:12px;text-align:center"><b style="font-size:20px">Блочная мастерская</b><span class="mut">Войди, и постройки с отметками будут одинаковые на телефоне и на ноуте</span><button class="p" id="siteIn">Войти через Google</button><button id="siteNo">Потом</button></div>';
   document.body.append(w);
   $('siteIn').onclick=SITE.login;
   $('siteNo').onclick=()=>{w.style.display='none';try{localStorage.setItem('blockshop-later','1')}catch(e){}};
-  b.onclick=()=>{if(!SITE.user)return SITE.login();if(confirm('Выйти из '+SITE.user.email+'?'))firebase.auth().signOut()};
-  SITE.paint=()=>{const u=SITE.user;b.textContent=u?'Выйти ('+u.email+')':'Войти через Google';b.classList.toggle('p',!u);
-   if(u)w.style.display='none';if(!u)$('syS').textContent='☁ Войди через Google, чтобы синхронизировать'};
+  SITE.paint=()=>{const u=SITE.user;b.textContent='';m.hidden=true;
+   const t=u?(u.displayName||u.email||'?'):'';b.title=u?(u.email||t):'Войти через Google';b.setAttribute('aria-label',b.title);
+   const letter=()=>{b.textContent=u?t[0].toUpperCase():'👤'};
+   if(u&&u.photoURL){const i=document.createElement('img');i.alt='';i.referrerPolicy='no-referrer';i.onerror=letter;i.src=u.photoURL;b.append(i)}else letter();
+   b.classList.toggle('p',!u);nm.textContent=t;em.textContent=u?u.email||'':'';
+   if(u)w.style.display='none'};
   SITE.paint();
   if(!SITE.err)firebase.auth().onAuthStateChanged(u=>{let l=null;try{l=localStorage.getItem('blockshop-later')}catch(e){}
    if(!u&&!l)w.style.display='grid'});
