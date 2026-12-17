@@ -45,7 +45,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <div id="view"><div id="toast"><span></span><button hidden>Вернуть</button></div>
 <div id="hist"><button id="undo" class="ic" disabled title="Назад (Ctrl+Z)" aria-label="Назад">↶</button><button id="redo" class="ic" disabled title="Вперёд (Ctrl+Shift+Z)" aria-label="Вперёд">↷</button></div>
 <button id="reset" class="ic" title="Показать постройку целиком" aria-label="Показать постройку целиком">⌖</button>
-<details id="lay"><summary>Слои <span class="mut"><span id="loV">0</span>–<span id="hiV">0</span></span></summary>
+<details id="lay"><summary>Слои <span class="mut"><span id="loV">1</span>–<span id="hiV">1</span></span></summary>
 <label>Снизу<input id="lo" type="range" min="0"></label>
 <label>Сверху<input id="hi" type="range" min="0"></label>
 <label><input id="single" type="checkbox"> Только один слой</label>
@@ -1474,7 +1474,7 @@ function list(){const L=$('list'),q=$('q').value.trim(),all=counts();L.textConte
  if(!L.children.length)L.append(el('div','mut',T('Ничего не нашлось')))}
 $('tabM').onclick=()=>{matTab='mat';list()};$('tabF').onclick=()=>{matTab='farm';list()};$('tabC').onclick=()=>{matTab='craft';$('q').value='';list()};
 let grew=false;
-function refresh(cells){$('lo').value=lo;$('hi').value=hi;$('loV').textContent=lo;$('hiV').textContent=hi;$('undo').disabled=!hist.length;$('redo').disabled=!fut.length;select();
+function refresh(cells){$('lo').value=lo;$('hi').value=hi;$('loV').textContent=lo+1;$('hiV').textContent=hi+1;$('undo').disabled=!hist.length;$('redo').disabled=!fut.length;select();
  if(cells&&!grew&&lo===built.lo&&hi===built.hi&&B.on===built.dim)build(touched(cells));else build();grew=false;list();drawSym();if(B.on)renderBuild()}
 const snap=()=>({pal:M.pal.map(p=>p.name),themed:new Map(M.themed)});
 function edit(from,to){unsaved=true;hist.push(snap());fut=[];for(const p of M.pal)if(p.name===from)p.name=to;refresh()}
@@ -1514,7 +1514,7 @@ $('pclose').onclick=()=>$('pick').style.display='none';
 $('pick').onclick=e=>{if(e.target===$('pick'))$('pick').style.display='none'};
 $('q').oninput=list;
 function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){if(e?.target.id==='lo')hi=lo;else lo=hi}else if(lo>hi){if(e?.target.id==='lo')hi=lo;else lo=hi}
- $('lo').value=lo;$('hi').value=hi;$('loV').textContent=lo;$('hiV').textContent=hi;relayer()}
+ $('lo').value=lo;$('hi').value=hi;$('loV').textContent=lo+1;$('hiV').textContent=hi+1;relayer()}
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
