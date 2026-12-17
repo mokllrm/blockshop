@@ -574,7 +574,7 @@ const short=n=>(ALIAS[n]||n).replace(/^minecraft:/,'');
 const D={
 'Линейка':['Лінійка','Ruler'],'📏 Линейка':['📏 Лінійка','📏 Ruler'],
 'Нажми на первый блок':['Натисни на перший блок','Tap the first block'],'Теперь на второй блок':['Тепер на другий блок','Now tap the second block'],
-'Это один и тот же блок':['Це той самий блок','That is the same block'],'Блоков, считая оба крайних':['Блоків, рахуючи обидва крайні','Blocks, counting both ends'],
+'Это один и тот же блок':['Це той самий блок','That is the same block'],'Ряд от блока до блока: ':['Ряд від блока до блока: ','Row from block to block: '],'бл.':['бл.','blocks'],
 'на восток':['на схід','east'],'на запад':['на захід','west'],'на юг':['на південь','south'],'на север':['на північ','north'],'вверх':['вгору','up'],'вниз':['вниз','down'],
 'Войти через Google':['Увійти через Google','Sign in with Google'],
 'Потом':['Потім','Later'],
@@ -1385,7 +1385,8 @@ function rulUI(){const P=$('rulP');P.hidden=!RU.on;$('bRul').classList.toggle('o
  if(RU.on){if(!a)H=T('Нажми на первый блок');else if(!b)H=T('Теперь на второй блок');
   else{const d=[0,1,2].map(i=>b[i]-a[i]);
    if(!d[0]&&!d[1]&&!d[2])H=T('Это один и тот же блок');
-   else{S='X '+(Math.abs(d[0])+1)+' · Y '+(Math.abs(d[1])+1)+' · Z '+(Math.abs(d[2])+1);N=T('Блоков, считая оба крайних');
+   else{S='X '+Math.abs(d[0])+' · Y '+Math.abs(d[1])+' · Z '+Math.abs(d[2]);
+    N=T('Ряд от блока до блока: ')+[0,1,2].filter(i=>d[i]).map(i=>Math.abs(d[i])+1).join(' × ')+' '+T('бл.');
     H=[[d[0],'на восток','на запад'],[d[1],'вверх','вниз'],[d[2],'на юг','на север']].filter(q=>q[0]).map(([v,p,m])=>Math.abs(v)+' '+T(v>0?p:m)).join(' · ')}}}
  $('rulS').textContent=S;$('rulH').textContent=H;$('rulN').textContent=N;$('rulN').hidden=!N;
  for(const m of rulG.children)m.geometry.dispose();rulG.clear();
@@ -1640,7 +1641,7 @@ function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){i
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
-const VER='18.12.2026 00:41',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
+const VER='18.12.2026 00:42',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
 const SUN=ICO('<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>'),MOON=ICO('<path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="currentColor"/>');
 function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='light'?MOON:SUN;$('verT').textContent=VER.startsWith('__')?'':T('Обновление от ')+VER;$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
 {let t=null;try{t=localStorage.getItem('blockshop-theme')}catch(e){}setTheme(t==='light'?'light':'dark')}
