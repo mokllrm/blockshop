@@ -40,7 +40,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <button id="theme" class="ic"></button>
 <div class="dd"><button class="ic" id="gear" aria-label="Настройки" aria-haspopup="true">⚙</button>
 <div class="menu" id="set" hidden><b id="langT">Язык</b><div id="langs"><button data-l="uk">Укр</button><button data-l="ru">Рус</button><button data-l="en">Eng</button></div>
-<button id="coM">🧭 Координаты мира</button><button id="zip2">Текстуры из .zip</button><button id="texb">Текстуры из папки</button>
+<button id="tmB">🧪 Тестовый режим: выкл</button><button id="coM">🧭 Координаты мира</button><button id="zip2">Текстуры из .zip</button><button id="texb">Текстуры из папки</button>
 <b id="accT">Цвет</b><div id="accs"><button data-a="pink" style="--c:#f28ab2" aria-label="pink"></button><button data-a="lavender" style="--c:#8b5bd0" aria-label="lavender"></button><button data-a="blue" style="--c:#5b9be6" aria-label="blue"></button><button data-a="mint" style="--c:#5fc9a3" aria-label="mint"></button><button data-a="peach" style="--c:#f3a171" aria-label="peach"></button></div>
 <b id="ctrlT">Управление</b><div class="keys" id="touchH"></div><div class="keys" id="deskH"><span>WASD: летать</span><span>Пробел / Shift: вверх / вниз</span><span>Мышь: крутить, колёсико: зум</span><span>Правая кнопка: двигать</span></div><small id="verT" class="mut" style="display:block;text-align:center;font-size:11px;margin-top:6px"></small></div></div></div>
 <div id="view"><div id="toast"><span></span><button hidden>Вернуть</button></div>
@@ -581,7 +581,7 @@ const SH={stairs:'ступеньки',slab:'плита',fence:'забор',trapd
 const ALIAS={'shelves:spruce_shelf':'minecraft:spruce_shelf','diagonalfences:minecraft/acacia_fence':'minecraft:acacia_fence','biomesoplenty:dead_fence':'minecraft:pale_oak_fence','biomesoplenty:potted_red_maple_sapling':'minecraft:potted_cherry_sapling','biomesoplenty:potted_flowering_oak_sapling':'minecraft:potted_oak_sapling'};
 const short=n=>(ALIAS[n]||n).replace(/^minecraft:/,'');
 const D={
-'🧭 Координаты':['🧭 Координати','🧭 Coordinates'],'Высота в игре':['Висота в грі','Height in the game'],'🧭 Координаты мира':['🧭 Координати світу','🧭 World coordinates'],'Сбросить':['Скинути','Reset'],
+'🧪 Тестовый режим':['🧪 Тестовий режим','🧪 Test mode'],'вкл':['увімк','on'],'выкл':['вимк','off'],'🧭 Координаты':['🧭 Координати','🧭 Coordinates'],'Высота в игре':['Висота в грі','Height in the game'],'🧭 Координаты мира':['🧭 Координати світу','🧭 World coordinates'],'Сбросить':['Скинути','Reset'],
 'Нажми на блок…':['Натисни на блок…','Tap a block…'],'Нажми на блок':['Натисни на блок','Tap a block'],'Блок ':['Блок ','Block '],'проверка':['перевірка','check'],
 'Нажми на блок в постройке. Любой, где угодно':['Натисни на блок у будівлі. Будь-який, де завгодно','Tap a block in the build. Any one, anywhere'],
 'Постройка зеркальная':['Будівля дзеркальна','The build is mirrored'],'Поворот: ':['Поворот: ','Rotation: '],'по часовой':['за годинниковою','clockwise'],'против часовой':['проти годинникової','counter-clockwise'],
@@ -863,6 +863,8 @@ function doneTotal(){const DC=doneCounts();let t=0;for(let y=0;y<M.size[1];y++)f
 const AT=document.createElement('canvas');AT.width=AT.height=1024;const AX=AT.getContext('2d');
 const atlas=new THREE.CanvasTexture(AT);atlas.magFilter=atlas.minFilter=THREE.NearestFilter;atlas.generateMipmaps=false;atlas.flipY=false;
 let slots=new Map,real=new Map,itemTex=new Map;
+let TM=false;try{TM=localStorage.getItem('blockshop-test')==='1'}catch(e){}
+const ICN=new Map;
 function useItems(blobs){for(const u of itemTex.values())URL.revokeObjectURL(u);itemTex=new Map([...blobs].map(([k,b])=>[k,URL.createObjectURL(b)]));if(M)list()}
 async function acceptItems(m){if(!m.size)return;useItems(m);try{await idb('readwrite',st=>st.put(m,'items'))}catch(e){}}
 function texKey(name,top){return short(name)+(top?'^':'')}
@@ -1728,7 +1730,7 @@ function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){i
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
-const VER='18.12.2026 17:15',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
+const VER='18.12.2026 23:13',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
 const SUN=ICO('<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>'),MOON=ICO('<path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="currentColor"/>');
 function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='light'?MOON:SUN;$('verT').textContent=VER.startsWith('__')?'':T('Обновление от ')+VER;$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
 {let t=null;try{t=localStorage.getItem('blockshop-theme')}catch(e){}setTheme(t==='light'?'light':'dark')}
@@ -1775,7 +1777,7 @@ function setLang(l){lang=LI[l]===undefined?'ru':l;try{window.SITE?.paint?.();syS
  for(const[f,ru]of orig)f(T(ru));
  for(const b of $('langs').children)b.classList.toggle('on',b.dataset.l===lang);
  setTheme(document.documentElement.dataset.theme);
- if(M){clearSel();list();if(B.on)renderBuild();coUI()}}
+ if(M){clearSel();list();if(B.on)renderBuild();coUI()}tmUI()}
 for(const b of $('langs').children)b.onclick=()=>setLang(b.dataset.l);
 {let l=null;try{l=localStorage.getItem('blockshop-lang')}catch(e){}setLang(l||'ru')}
 /* ---------- recolor ---------- */
@@ -2005,6 +2007,33 @@ function planBox(){const top=hist[hist.length-1];if(PBOX&&PBOX.M===M&&PBOX.n===h
  const[X,Y,Z]=M.size;let x0=X,x1=-1,z0=Z,z1=-1;
  for(let y=0,i=0;y<Y;y++)for(let z=0;z<Z;z++)for(let x=0;x<X;x++,i++)if(!empty(M.grid[i])){if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z}
  return PBOX={M,n:hist.length,top,s:M.size,x0,z0,nx:x1-x0+1,nz:z1-z0+1}}
+
+// test mode: plan cells of fences, walls, doors, panes... are drawn like their inventory icons (little isometric models)
+function iconBoxes(p,n,k){
+ if(k==='slab'||k==='cross'||k==='?'||n==='vine')return null;
+ if(k==='fence')return[[.375,0,0,.625,1,.25],[.375,0,.75,.625,1,1],[.43,.375,.25,.57,.5625,.75],[.43,.75,.25,.57,.9375,.75]];
+ if(k==='wall')return[[.25,0,0,.75,1,.3],[.25,0,.7,.75,1,1],[.3125,0,.3,.6875,.875,.7]];
+ if(/_bars$/.test(n)||k==='stained_glass_pane'||/glass_pane$/.test(n))return[[.4375,0,0,.5625,1,1]];
+ const b=special(p,k)||boxes(p,k);return b&&b.length?b:null}
+function iconFor(id,sz){const key=id+'|'+sz+'|'+real.size;if(ICN.has(key))return ICN.get(key);
+ if(ICN.size>600)ICN.clear();
+ const p=M.pal[id],n=short(p.name);let bx=null,out=null;
+ try{bx=iconBoxes(p,n,info(p.name).kind)}catch(e){}
+ if(bx){const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+  const s=sz/2,P=(x,y,z)=>[sz/2+(x-z)*.866*s,s+(x+z)*.5*s-y*s];
+  const side=slot(texKey(p.name,false)),top=slot(texKey(p.name,true));
+  const face=(sl,sx,sy,sw,sh,O,A,B,dark)=>{if(sw<=0||sh<=0)return;g.save();g.setTransform(A[0]-O[0],A[1]-O[1],B[0]-O[0],B[1]-O[1],O[0],O[1]);
+   g.drawImage(AT,sl[0]*1024+sx,sl[1]*1024+sy,sw,sh,0,0,1,1);if(dark){g.fillStyle='rgba(0,0,0,'+dark+')';g.fillRect(-.02,-.02,1.04,1.04)}g.restore()};
+  [...bx].sort((a,b)=>(a[0]+a[2]+a[1])-(b[0]+b[2]+b[1])).forEach(([x0,y0,z0,x1,y1,z1,,,tn])=>{
+   const sd=tn?slot(tn):side,tp=tn?slot(tn):top;
+   face(tp,x0*16,z0*16,(x1-x0)*16,(z1-z0)*16,P(x0,y1,z0),P(x1,y1,z0),P(x0,y1,z1),0);
+   face(sd,x0*16,(1-y1)*16,(x1-x0)*16,(y1-y0)*16,P(x0,y1,z1),P(x1,y1,z1),P(x0,y0,z1),.22);
+   face(sd,(1-z1)*16,(1-y1)*16,(z1-z0)*16,(y1-y0)*16,P(x1,y1,z1),P(x1,y1,z0),P(x1,y0,z1),.42)});
+  out=c}
+ ICN.set(key,out);return out}
+function tmUI(){const b=$('tmB');b.textContent=T('🧪 Тестовый режим')+': '+T(TM?'вкл':'выкл');b.classList.toggle('on',TM)}
+$('tmB').onclick=()=>{TM=!TM;try{localStorage.setItem('blockshop-test',TM?'1':'0')}catch(e){}tmUI();if(B.on)drawPlan()};
+tmUI();
 function drawPlan(){const c=$('plan');if(c.hidden)return;
  const WF=coF();RW=WF?42:26;
  const w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,2);c.width=w*r;c.height=h*r;
@@ -2032,7 +2061,9 @@ function drawPlan(){const c=$('plan');if(c.hidden)return;
   const ok=!below&&(B.cells.has(x+','+B.y+','+z)||B.done.has(B.y+'|'+name));
   g.globalAlpha=(below?.14:B.hl?(B.hl===name?1:.22):1)*(ok?.38:1);
   const key=texKey(name,true);
-  if(q.kind!=='?'&&(names(key).some(t=>real.has(t))||!['entity','pot','bed','wall_banner','cross','box'].includes(q.kind))){const[u,v]=slot(key);g.drawImage(AT,u*1024,v*1024,16,16,px,pz,cw,ch)}
+  const ic=TM&&cw>=12?iconFor(id,Math.min(cw,ch)):null;
+  if(ic)g.drawImage(ic,px+(cw-ic.width)/2,pz+(ch-ic.height)/2);
+  else if(q.kind!=='?'&&(names(key).some(t=>real.has(t))||!['entity','pot','bed','wall_banner','cross','box'].includes(q.kind))){const[u,v]=slot(key);g.drawImage(AT,u*1024,v*1024,16,16,px,pz,cw,ch)}
   else{g.fillStyle=q.c;g.fillRect(px+cw*.15,pz+ch*.15,Math.max(1,cw*.7),Math.max(1,ch*.7))}
   if(ok&&cell<7){g.fillStyle=ink(name);g.globalAlpha=.4;g.fillRect(px,pz,cw,ch);continue}
   if(ok){
