@@ -40,7 +40,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <button id="theme" class="ic"></button>
 <div class="dd"><button class="ic" id="gear" aria-label="Настройки" aria-haspopup="true">⚙</button>
 <div class="menu" id="set" hidden><b id="langT">Язык</b><div id="langs"><button data-l="uk">Укр</button><button data-l="ru">Рус</button><button data-l="en">Eng</button></div>
-<button id="zip2">Текстуры из .zip</button><button id="texb">Текстуры из папки</button>
+<button id="coM">🧭 Координаты мира</button><button id="zip2">Текстуры из .zip</button><button id="texb">Текстуры из папки</button>
 <b id="accT">Цвет</b><div id="accs"><button data-a="pink" style="--c:#f28ab2" aria-label="pink"></button><button data-a="lavender" style="--c:#8b5bd0" aria-label="lavender"></button><button data-a="blue" style="--c:#5b9be6" aria-label="blue"></button><button data-a="mint" style="--c:#5fc9a3" aria-label="mint"></button><button data-a="peach" style="--c:#f3a171" aria-label="peach"></button></div>
 <b id="ctrlT">Управление</b><div class="keys" id="touchH"></div><div class="keys" id="deskH"><span>WASD: летать</span><span>Пробел / Shift: вверх / вниз</span><span>Мышь: крутить, колёсико: зум</span><span>Правая кнопка: двигать</span></div><small id="verT" class="mut" style="display:block;text-align:center;font-size:11px;margin-top:6px"></small></div></div></div>
 <div id="view"><div id="toast"><span></span><button hidden>Вернуть</button></div>
@@ -58,7 +58,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <div id="walkUI" hidden><i id="cross"></i><button id="walkX">✕ <span>Выйти</span></button><button id="walkFly">✈️ <span>Полёт</span></button><div id="walkH"></div><div id="joy"><i></i></div><button id="jumpB" aria-label="Прыжок">⤒</button><button id="downB" aria-label="Вниз" hidden>⤓</button></div>
 <div id="symP" class="fl" hidden><b id="symT">Симметрия</b><button data-sym="0">Выключена</button><button data-sym="1">Красная стенка</button><button data-sym="2">Синяя стенка</button><button data-sym="3">Обе сразу</button><div class="st" data-ax="x"><span class="dot r"></span><button data-d="-1">◀</button><span class="lb">Двигать</span><button data-d="1">▶</button></div><div class="st" data-ax="z"><span class="dot b"></span><button data-d="-1">◀</button><span class="lb">Двигать</span><button data-d="1">▶</button></div></div>
 <div id="brushP" class="fl" hidden><b id="brT">Толщина кисти</b><div class="st"><button data-size="1">1</button><button data-size="3">3</button><button data-size="5">5</button></div></div>
-<div id="rulP" class="fl" hidden><b id="rulS"></b><small id="rulH"></small><small id="rulN" class="mut"></small><button id="rulX">Готово</button></div><div id="fillP" class="fl" hidden><b id="fillS"></b><small id="fillH"></small><div id="fillC"><div class="st"><span class="lb" id="fillTop">Верх</span><button data-e="hi,-1">−</button><button data-e="hi,1">＋</button></div><div class="st"><span class="lb" id="fillBot">Низ</span><button data-e="lo,-1">−</button><button data-e="lo,1">＋</button></div><button class="p" id="fillGo">Заполнить всё</button><button id="fillRe">Покрасить только блоки</button><button id="fillDel">Удалить внутри</button><button id="fillCopy">Копировать</button><button id="fillX">Отмена</button></div></div>
+<div id="rulP" class="fl" hidden><b id="rulS"></b><small id="rulH"></small><small id="rulN" class="mut"></small><button id="rulX">Готово</button></div><div id="coP" class="fl" hidden><b id="coT">🧭 Координаты мира</b><small id="coH"></small><div id="coRows"></div><div class="coB"><button id="coClr">Сбросить</button><button id="coX">Готово</button><button id="coCancel">Отмена</button></div></div><div id="fillP" class="fl" hidden><b id="fillS"></b><small id="fillH"></small><div id="fillC"><div class="st"><span class="lb" id="fillTop">Верх</span><button data-e="hi,-1">−</button><button data-e="hi,1">＋</button></div><div class="st"><span class="lb" id="fillBot">Низ</span><button data-e="lo,-1">−</button><button data-e="lo,1">＋</button></div><button class="p" id="fillGo">Заполнить всё</button><button id="fillRe">Покрасить только блоки</button><button id="fillDel">Удалить внутри</button><button id="fillCopy">Копировать</button><button id="fillX">Отмена</button></div></div>
 <div id="tools"><button data-tool="select" class="ic on" title="Выбрать" aria-label="Выбрать">👆</button><button data-tool="multi" class="ic" title="Выбрать несколько (или Ctrl + клик)" aria-label="Выбрать несколько (или Ctrl + клик)">⧉</button><button data-tool="add" class="ic" title="Поставить блок" aria-label="Поставить блок">＋</button><button data-tool="brush" class="ic" title="Кисть" aria-label="Кисть">🖌️</button><button data-tool="fill" class="ic" title="Заливка" aria-label="Заливка">▦</button><button id="symB" class="ic" title="Симметрия" aria-label="Симметрия">🪞</button><button data-tool="ruler" class="ic" title="Линейка" aria-label="Линейка">📏</button><button data-tool="paste" class="ic" title="Вставить (Ctrl+V)" aria-label="Вставить (Ctrl+V)" hidden>📋</button><button id="slotB" class="ic" title="Какой блок ставим" aria-label="Какой блок ставим" hidden><span class="sw"></span></button></div>
 <div id="tip">Тяни, чтобы крутить · нажми на блок, чтобы изменить</div></div>
 <style>
@@ -71,11 +71,11 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .row button{padding:6px 8px;font-size:12px}
 </style>
 <div id="bp"><div class="bh"><b id="bpT">Стройка</b><button id="bExit">Выйти</button></div>
-<div class="bn"><button class="ic" id="bPrev" aria-label="Предыдущий слой">‹</button><b><span id="bLayT">Слой</span> <span id="bY"></span></b><button class="ic" id="bNext" aria-label="Следующий слой">›</button></div>
+<div class="bn"><button class="ic" id="bPrev" aria-label="Предыдущий слой">‹</button><b><span id="bLayT">Слой</span> <span id="bY"></span></b><button class="ic" id="bNext" aria-label="Следующий слой">›</button></div><small id="bWy" class="mut" hidden style="text-align:center"></small>
 <input id="bR" type="range" min="0" aria-label="Слой">
 <div class="bar"><i id="bBar"></i></div><div class="mut" id="bProg"></div>
 <div id="bModes"><button data-m="plan">План</button><button data-m="3d">3D</button></div>
-<div id="bTools"><button id="bDel">🗑 Удалять блоки</button><button id="bUndo">↩ Отменить</button><button id="bRul">📏 Линейка</button></div><div class="mut" id="bHint"></div>
+<div id="bTools"><button id="bDel">🗑 Удалять блоки</button><button id="bUndo">↩ Отменить</button><button id="bRul">📏 Линейка</button><button id="bCo">🧭 Координаты</button></div><div class="mut" id="bHint"></div>
 <button id="bagB"></button>
 <div id="bList"></div>
 <button class="p" id="bDone">Слой готов, дальше →</button></div>
@@ -223,7 +223,7 @@ body.building.plan #reset{display:none}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
 #bModes{display:flex;gap:8px}#bModes button{flex:1}
 #bModes button.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
-#bTools{display:flex;gap:8px}#bTools button{flex:1;padding-left:6px;padding-right:6px;font-size:12.5px}
+#bTools{display:flex;gap:8px;flex-wrap:wrap}#bTools button{flex:1 1 40%;padding-left:6px;padding-right:6px;font-size:12.5px}
 #bTools button.on{box-shadow:inset 0 0 0 2px #e5484d;color:#e5484d}
 #bTools button:disabled{opacity:.4}
 #bHint{font-size:12px;line-height:1.35}
@@ -253,6 +253,7 @@ body.building.bdel #view canvas{cursor:crosshair}
 #slotB .sw{display:block;width:28px;height:28px}
 body.building #tools,body.building .fl{display:none}
 body.building #rulP:not([hidden]){display:flex;bottom:auto;top:34px;padding:8px 12px;gap:4px;min-width:0;width:max-content;max-width:calc(100% - 70px)}body.building #rulX{padding:6px 14px}
+#coP{padding:10px 12px;gap:6px;min-width:0;width:max-content;max-width:calc(100% - 24px);max-height:calc(100% - 100px);overflow:auto}#coH{line-height:1.35;max-width:300px;margin:0 auto}#coP .coR{display:flex;gap:4px;align-items:center}#coP .coR button{padding:7px 8px;width:112px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#coP.pk #coRows,#coP.pk #coT,#coP.pk #coClr,#coP.pk #coX{display:none}#coP:not(.pk) #coCancel{display:none}@media (max-width:600px){#coP .coR input{width:50px}#coP .coR button{width:96px}}#coP .coR button.pk{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}#coP .coR input{width:58px;padding:7px 4px;text-align:center;border:0;border-radius:10px;background:var(--panel);color:inherit;font:inherit;font-size:14px;box-shadow:inset 2px 2px 5px var(--dk),inset -2px -2px 5px var(--lt)}#coP .coB{display:flex;gap:6px;justify-content:center}#coP .coB button{padding:6px 14px}body.building #coP:not([hidden]){display:flex;bottom:auto;top:34px}#bTools button#bCo.on{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
 #rulP{padding:8px 12px;gap:3px;min-width:0}#rulX{padding:6px 14px;margin-top:3px}#rulS{font-size:17px}#rulH{line-height:1.35}#rulN{font-size:11px}
 #bTools button#bRul.on{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
 #selAll[hidden]{display:none}
@@ -273,7 +274,7 @@ body.building #rulP:not([hidden]){display:flex;bottom:auto;top:34px;padding:8px 
 .fl button.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
 #fillC{display:flex;flex-direction:column;gap:8px}
 #fillC[hidden]{display:none}
-@media (min-width:821px) and (min-height:541px),(min-width:821px) and (pointer:fine){#fillP,body:not(.building) #rulP{left:auto;right:12px;transform:none;bottom:auto;top:62px}}
+@media (min-width:821px) and (min-height:541px),(min-width:821px) and (pointer:fine){#fillP,body:not(.building) #coP,body:not(.building) #rulP{left:auto;right:12px;transform:none;bottom:auto;top:62px}}
 .dot{width:12px;height:12px;border-radius:50%}.dot.r{background:#ff5d73}.dot.b{background:#4d9fff}
 #symB.on{box-shadow:inset 0 0 0 2px var(--acc)}
 #tabs{display:flex;gap:8px}
@@ -483,7 +484,7 @@ button.p:hover:not(:disabled){filter:brightness(1.07)}
  #bp>#bDone{order:11;bottom:10px;box-shadow:0 -14px 14px -4px var(--panel),0 12px 0 6px var(--panel)}
  #bTools button{font-size:0!important;width:44px;min-height:40px;padding:0!important;flex:none}
  #bTools button::before{font-size:17px}
- #bDel::before{content:'🗑'}#bUndo::before{content:'↩'}#bRul::before{content:'📏'}
+ #bDel::before{content:'🗑'}#bUndo::before{content:'↩'}#bRul::before{content:'📏'}#bCo::before{content:'🧭'}
  body:not(.bdel) #bHint{display:none}
  .menu{max-height:calc(100dvh - 20px);overflow-y:auto}
  body.sheet #toast{position:fixed!important;top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
@@ -576,6 +577,14 @@ const SH={stairs:'ступеньки',slab:'плита',fence:'забор',trapd
 const ALIAS={'shelves:spruce_shelf':'minecraft:spruce_shelf','diagonalfences:minecraft/acacia_fence':'minecraft:acacia_fence','biomesoplenty:dead_fence':'minecraft:pale_oak_fence','biomesoplenty:potted_red_maple_sapling':'minecraft:potted_cherry_sapling','biomesoplenty:potted_flowering_oak_sapling':'minecraft:potted_oak_sapling'};
 const short=n=>(ALIAS[n]||n).replace(/^minecraft:/,'');
 const D={
+'🧭 Координаты':['🧭 Координати','🧭 Coordinates'],'Высота в игре':['Висота в грі','Height in the game'],'🧭 Координаты мира':['🧭 Координати світу','🧭 World coordinates'],'Сбросить':['Скинути','Reset'],
+'Нажми на блок…':['Натисни на блок…','Tap a block…'],'Нажми на блок':['Натисни на блок','Tap a block'],'Блок ':['Блок ','Block '],'проверка':['перевірка','check'],
+'Нажми на блок в постройке. Любой, где угодно':['Натисни на блок у будівлі. Будь-який, де завгодно','Tap a block in the build. Any one, anywhere'],
+'Постройка зеркальная':['Будівля дзеркальна','The build is mirrored'],'Поворот: ':['Поворот: ','Rotation: '],'по часовой':['за годинниковою','clockwise'],'против часовой':['проти годинникової','counter-clockwise'],
+'3-й блок по желанию, для проверки':['3-й блок за бажанням, для перевірки','3rd block is optional, to double-check'],'проверка сошлась':['перевірка зійшлась','check passed'],
+'Эти блоки друг над другом. Второй выбери сбоку, подальше':['Ці блоки один над одним. Другий обери збоку, подалі','These blocks are stacked. Pick the second one to the side, farther away'],
+'Не сходится. Проверь числа или выбери другие блоки':['Не сходиться. Перевір числа або обери інші блоки','Doesn\'t match. Check the numbers or pick other blocks'],
+'Выбери 2 блока и впиши их координаты из игры (F3). Можно любые, в любом месте и на любом слое':['Обери 2 блоки й впиши їхні координати з гри (F3). Можна будь-які, де завгодно і на будь-якому шарі','Pick 2 blocks and enter their coordinates from the game (F3). Any blocks, anywhere, on any layer'],
 'Линейка':['Лінійка','Ruler'],'📏 Линейка':['📏 Лінійка','📏 Ruler'],
 'Нажми на первый блок':['Натисни на перший блок','Tap the first block'],'Теперь на второй блок':['Тепер на другий блок','Now tap the second block'],
 'Это один и тот же блок':['Це той самий блок','That is the same block'],'Ряд от блока до блока: ':['Ряд від блока до блока: ','Row from block to block: '],'бл.':['бл.','blocks'],
@@ -818,7 +827,7 @@ async function load(u8,name){
    const gi=((y+q.min[1]-mn[1])*size[2]+z+q.min[2]-mn[2])*size[0]+x+q.min[0]-mn[0];grid[gi]=base+id;owner[gi]=ri}}
  M={root,pal,grid,owner,size,themed:new Map,sym:{mode:0,cx:size[0]-1,cz:size[2]-1},cellEdits:false,regs:regs.map(q=>({name:q.name,min:q.min.map((v,i)=>v-mn[i]),sz:q.sz,orig:q.orig}))};hist=[];fut=[];fileName=name;B.on=false;document.body.classList.remove('building','plan');$('plan').hidden=true;$('fname').textContent=name.replace(/_/g,' ');
  lo=0;hi=size[1]-1;$('single').checked=false;for(const k of['lo','hi'])$(k).max=hi;
- resetView();refresh();if(prog)applyProgress(prog);}
+ resetView();refresh();try{coLoad()}catch(e){}if(prog)applyProgress(prog);}
 // marks are stored relative to the corner of the actual blocks, so a re-export that trims empty space keeps them in place
 function blockMin(){const[X,Y,Z]=M.size,m=[X,Y,Z];for(let y=0,i=0;y<Y;y++)for(let z=0;z<Z;z++)for(let x=0;x<X;x++,i++)if(!empty(M.grid[i])){if(x<m[0])m[0]=x;if(y<m[1])m[1]=y;if(z<m[2])m[2]=z}return m[0]===X?[0,0,0]:m}
 var LIB={id:null,list:[],hash:null};
@@ -1086,7 +1095,7 @@ cv.onpointermove=e=>{if(W.on){const d=W.drag;if(d&&d[0]===e.pointerId){if(!docum
  else if(e.buttons&2||e.shiftKey){const s=orb.d/800;orb.t.x-=Math.cos(orb.a)*dx*s;orb.t.z+=Math.sin(orb.a)*dx*s;orb.t.y+=dy*s}
  else{orb.a-=dx*.008;orb.e=Math.max(-1.45,Math.min(1.45,orb.e+dy*.008))}dirty=true};
 cv.onpointercancel=e=>{W.drag=null;if(BS&&e.pointerId===BS.id)bsEnd();if(stroke)strokeEnd(true);pts.delete(e.pointerId)};
-cv.onpointerup=e=>{if(W.drag&&W.drag[0]===e.pointerId)W.drag=null;if(W.on)return;if(BS&&e.pointerId===BS.id)bsEnd();if(stroke&&e.pointerId===stroke.id){strokeEnd();return}pts.delete(e.pointerId);if(B.on){if(moved<=5&&!duo&&!pts.size&&(e.button===0||e.button===2)){const h=cast(e);if(RU.on&&e.button===0)rulTap(h&&h.cell);else bAct(h&&h.cell,e.button===2)}return}if(moved>5||duo||e.button)return;clickBuild(e)};
+cv.onpointerup=e=>{if(W.drag&&W.drag[0]===e.pointerId)W.drag=null;if(W.on)return;if(BS&&e.pointerId===BS.id)bsEnd();if(stroke&&e.pointerId===stroke.id){strokeEnd();return}pts.delete(e.pointerId);if(B.on){if(moved<=5&&!duo&&!pts.size&&(e.button===0||e.button===2)){const h=cast(e);if(CO.on&&CO.pick!=null){if(e.button===0)coTap(h&&h.cell)}else if(RU.on&&e.button===0)rulTap(h&&h.cell);else bAct(h&&h.cell,e.button===2)}return}if(moved>5||duo||e.button)return;clickBuild(e)};
 cv.addEventListener('pointermove',e=>{let show=false;
  if(tool==='paste'&&clip&&!B.on&&!W.on&&!pts.size&&e.pointerType==='mouse')pasteShow(cast(e));
  if(tool==='add'&&!B.on&&!pts.size&&e.pointerType==='mouse'){const h=cast(e);if(h){ghost.position.set(h.place[0]+.5,h.place[1]+.5,h.place[2]+.5);ghost.material.color.set(inkCell(h.cell));show=true}}
@@ -1136,7 +1145,7 @@ function showSel(){drawMarks();const b=$('sel'),cells=[...picked.values()];if(!c
  const nm=cells.map(c=>M.pal[M.grid[at(...c)]].name),same=nm.every(n=>n===nm[0]),one=cells.length===1;
  b.querySelector('.sw').replaceWith(swatch(nm[0]));
  b.querySelector('b').textContent=same?info(nm[0]).ru:T('Выбрано блоков: ')+cells.length;
- b.querySelector('.n small').textContent=same?cells.length+T(' шт'):'';
+ b.querySelector('.n small').textContent=cells.length===1&&wc(cells[0])?wcTxt(wc(cells[0])):same?cells.length+T(' шт'):'';
  $('selR').onclick=()=>pick(nm[0],o=>replaceCells(cells,o),T('На что меняем?'),info(nm[0]).kind);
  $('selD').onclick=()=>deleteCells(cells);
  $('selRot').hidden=!cells.some(c=>turned(M.pal[cellAt(c)]));$('selFlip').hidden=!cells.some(c=>flipped(M.pal[cellAt(c)]));
@@ -1286,6 +1295,7 @@ function grow(c){const s=M.size,lowPad=c.map(v=>Math.max(0,-v)),ns=s.map((v,i)=>
  for(let y=0;y<s[1];y++)for(let z=0;z<s[2];z++)for(let x=0;x<s[0];x++){const a=(y*s[2]+z)*s[0]+x,b=((y+dy)*ns[2]+z+dz)*ns[0]+x+dx;g[b]=M.grid[a];w[b]=M.owner[a]}
  grew=true;const top=hi===s[1]-1;M.grid=g;M.owner=w;M.size=ns;
  if(pv)shiftMarks(pv,dx,dy,dz);
+ for(const q of CO.p)if(q.c){q.c[0]+=dx;q.c[1]+=dy;q.c[2]+=dz}
  for(const q of M.regs)q.min=q.min.map((v,i)=>v+lowPad[i]);
  for(const e of[...hist,...fut]){if(e.cells)for(const k of e.cells){k[0]+=dx;k[1]+=dy;k[2]+=dz}
   for(const f of['unmark','remark'])if(e[f])e[f]=e[f].map(k=>k.split(',').map((v,i)=>+v+[dx,dy,dz][i]).join())}
@@ -1306,6 +1316,7 @@ function cast(e){const r=cv.getBoundingClientRect(),rc=new THREE.Raycaster;rc.se
 function place(c){if(!empty(cellAt(c))){toast(T('Тут уже занято'));return}
  clearSel();run([{c,name:'minecraft:'+placeId,props:defaultProps(placeId),fresh:true}],'place')}
 function clickBuild(e){const h=cast(e);
+ if(CO.on&&CO.pick!=null){coTap(h&&h.cell);return}
  if(tool==='ruler'){if(h)rulTap(h.cell||h.place);return}
  if(tool==='add'){if(h)place(h.place);return}
  if(tool==='brush')return;
@@ -1396,7 +1407,7 @@ addEventListener('keydown',e=>{if(e.target.closest?.('input')||B.on||$('pick').s
  if(picked.size&&!stroke&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){if(e.code==='KeyR')$('selRot').click();if(e.code==='KeyF')$('selFlip').click()}});
 // ---- ruler: two blocks, how far apart
 const RU={on:false,a:null,b:null},rulG=new THREE.Group;scene.add(rulG);rulG.renderOrder=5;
-function rulOn(v){RU.on=v;RU.a=RU.b=null;if(v&&B.on&&B.del)B.del=false;rulUI();if(B.on)renderBuild()}
+function rulOn(v){if(v&&typeof CO!=='undefined'&&CO.on)coOn(false);RU.on=v;RU.a=RU.b=null;if(v&&B.on&&B.del)B.del=false;rulUI();if(B.on)renderBuild()}
 function rulTap(c){if(!c)return;if(!RU.a||RU.b){RU.a=[...c];RU.b=null}else RU.b=[...c];navigator.vibrate?.(15);rulUI()}
 function rulUI(){const P=$('rulP');P.hidden=!RU.on;$('bRul').classList.toggle('on',RU.on&&B.on);
  const{a,b}=RU;let S=T('Линейка'),H='',N='';
@@ -1417,6 +1428,56 @@ function rulUI(){const P=$('rulP');P.hidden=!RU.on;$('bRul').classList.toggle('o
    for(const[t,c,o]of[[.17,haloHex(acc),4],[.08,acc,5]]){const d=[0,1,2].map(k=>q[k]!==p[k]?L+t:t),m=new THREE.Mesh(new THREE.BoxGeometry(...d),new THREE.MeshBasicMaterial({color:new THREE.Color(c),depthTest:false,transparent:true,opacity:o===4?.75:1}));
     m.position.set((p[0]+q[0])/2+.5,(p[1]+q[1])/2+.5,(p[2]+q[2])/2+.5);m.renderOrder=o;rulG.add(m)}}}
  dirty=true;if(B.on&&B.mode==='plan')drawPlan()}
+
+// world coordinates: two blocks with known game coordinates give the turn (90° steps), the shift and the height; a third one checks, and spots a mirrored build
+const CO={on:false,pick:null,h:'',p:[0,1,2].map(()=>({c:null,w:[NaN,NaN,NaN]}))},coG=new THREE.Group;scene.add(coG);coG.renderOrder=5;
+const coKey=()=>'blockshop-wc:'+(LIB.id?'#'+LIB.id:fileName.replace(/(_edit)+$/,''));
+const OR8=[[1,0,0,1],[0,-1,1,0],[-1,0,0,-1],[0,1,-1,0],[-1,0,0,1],[1,0,0,-1],[0,1,1,0],[0,-1,-1,0]];
+function coFit(){const P=CO.p.filter(q=>q.c&&q.w.every(Number.isFinite));
+ if(P.length<2)return{n:P.length};const q0=P[0];
+ if(P.every(q=>q.c[0]===q0.c[0]&&q.c[2]===q0.c[2]))return{n:P.length,flat:true};
+ for(let t=0;t<8;t++){const[a,b,c,d]=OR8[t];
+  if(P.every(q=>{const dx=q.c[0]-q0.c[0],dz=q.c[2]-q0.c[2];return q.w[0]-q0.w[0]===a*dx+b*dz&&q.w[2]-q0.w[2]===c*dx+d*dz&&q.w[1]-q0.w[1]===q.c[1]-q0.c[1]}))
+   return{n:P.length,ok:true,t,m:t>=4,q0,hk:a?0:2,hs:a?a:c,vk:b?0:2,vs:b?b:d}}
+ return{n:P.length,bad:true}}
+function coF(){const f=coFit();return f.ok?f:null}
+function wc(c,f){f=f||coF();if(!f)return null;const[a,b,e,d]=OR8[f.t],dx=c[0]-f.q0.c[0],dz=c[2]-f.q0.c[2];
+ return[f.q0.w[0]+a*dx+b*dz,f.q0.w[1]+c[1]-f.q0.c[1],f.q0.w[2]+e*dx+d*dz]}
+const wcTxt=w=>'X '+w[0]+' · Y '+w[1]+' · Z '+w[2];
+function coSave(){try{const o=blockMin();if(CO.p.some(q=>q.c||q.w.some(Number.isFinite)))localStorage.setItem(coKey(),JSON.stringify({p:CO.p.map(q=>({c:q.c&&q.c.map((v,i)=>v-o[i]),w:q.w.map(v=>Number.isFinite(v)?v:null)}))}));else localStorage.removeItem(coKey())}catch(e){}}
+function coLoad(){for(const q of CO.p){q.c=null;q.w=[NaN,NaN,NaN]}CO.pick=null;CO.h='';
+ try{const v=JSON.parse(localStorage.getItem(coKey()));if(v&&v.p){const o=blockMin();v.p.slice(0,3).forEach((s,i)=>{const q=CO.p[i];
+  q.c=s.c&&s.c.length===3?s.c.map((x,k)=>x+o[k]):null;q.w=[0,1,2].map(k=>s.w&&s.w[k]!=null?+s.w[k]:NaN)})}}catch(e){}
+ coUI()}
+function coOn(v){CO.on=v;if(v){if(tool==='ruler')setTool('select');else if(RU.on)rulOn(false);const i=CO.p.findIndex(q=>!q.c);CO.pick=i<0?null:i}else CO.pick=null;coUI()}
+function coTap(c){if(CO.pick==null)return;if(!c||empty(cellAt(c))){toast(T('Нажми на блок'));return}
+ const i=CO.pick;CO.p[i].c=[...c];CO.pick=null;navigator.vibrate?.(15);coSave();coUI();
+ if(!matchMedia('(pointer:coarse)').matches){const e=$('coRows').querySelector('[data-i="'+i+'"] input');if(e&&!Number.isFinite(CO.p[i].w[0]))e.focus()}}
+function co3D(){for(const m of coG.children)m.geometry.dispose();coG.clear();
+ if(CO.on)for(const q of CO.p)if(q.c){const k=inkCell(q.c),f=new THREE.Mesh(new THREE.BoxGeometry(1.08,1.08,1.08),new THREE.MeshBasicMaterial({color:new THREE.Color(k),transparent:true,opacity:.3,depthWrite:false,depthTest:false}));f.renderOrder=5;
+  for(const o of[f,...edgesBox(1.08,1.08,1.08,k,6)]){o.position.set(q.c[0]+.5,q.c[1]+.5,q.c[2]+.5);coG.add(o)}}
+ dirty=true}
+function coRows(){const R=$('coRows');if(R.children.length)return;
+ for(let i=0;i<3;i++){const r=el('div','coR');r.dataset.i=i;const b=el('button','','');b.onclick=()=>{CO.pick=CO.pick===i?null:i;coUI()};r.append(b);
+  for(let k=0;k<3;k++){const n=el('input','','');n.type='number';n.step=1;n.placeholder='XYZ'[k];n.setAttribute('aria-label','XYZ'[k]+' '+(i+1));
+   n.onkeydown=e=>e.stopPropagation();n.onfocus=()=>{if(CO.pick!=null){CO.pick=null;coUI()}};
+   n.oninput=()=>{const v=parseInt(n.value,10);CO.p[i].w[k]=Number.isFinite(v)?v:NaN;coSave();coUI()};r.append(n)}
+  R.append(r)}}
+function coUI(){coRows();const f=coFit();$('coP').hidden=!CO.on;$('coP').classList.toggle('pk',CO.pick!=null);$('bCo').classList.toggle('on',CO.on&&B.on);
+ [...$('coRows').children].forEach((r,i)=>{const q=CO.p[i],b=r.firstChild;
+  b.textContent=CO.pick===i?T('Нажми на блок…'):(q.c?'✓ '+info(M.pal[cellAt(q.c)]?.name||'minecraft:air').ru:T('Блок ')+(i+1)+'');
+  b.classList.toggle('pk',CO.pick===i);
+  r.querySelectorAll('input').forEach((n,k)=>{if(document.activeElement!==n)n.value=Number.isFinite(q.w[k])?q.w[k]:''})});
+ let H;if(CO.pick!=null)H=T('Нажми на блок в постройке. Любой, где угодно');
+ else if(f.ok)H='✓ '+(f.m?T('Постройка зеркальная'):T('Поворот: ')+['0°','90° '+T('по часовой'),'180°','90° '+T('против часовой')][f.t])+(f.n===2?' · '+T('3-й блок по желанию, для проверки'):' · '+T('проверка сошлась'));
+ else if(f.flat)H=T('Эти блоки друг над другом. Второй выбери сбоку, подальше');
+ else if(f.bad)H=T('Не сходится. Проверь числа или выбери другие блоки');
+ else H=T('Выбери 2 блока и впиши их координаты из игры (F3). Можно любые, в любом месте и на любом слое');
+ $('coH').textContent=H;$('coH').style.color=f.bad||f.flat?'#d9534f':'';
+ co3D();if(B.on){renderBuild();if(B.mode==='plan')drawPlan()}if(picked.size)showSel()}
+$('coX').onclick=()=>coOn(false);$('coCancel').onclick=()=>{CO.pick=null;coUI()};$('bCo').onclick=()=>coOn(!CO.on);
+$('coM').onclick=()=>{$('set').hidden=true;coOn(true)};
+$('coClr').onclick=()=>{for(const q of CO.p){q.c=null;q.w=[NaN,NaN,NaN]}CO.pick=0;coSave();coUI()};
 $('rulX').onclick=()=>{if(B.on)rulOn(false);else setTool('select')};
 $('bRul').onclick=()=>rulOn(!RU.on);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&RU.on&&!W.on){e.stopImmediatePropagation();if(B.on)rulOn(false);else setTool('select')}},true);
@@ -1662,7 +1723,7 @@ function layers(e){lo=+$('lo').value;hi=+$('hi').value;if($('single').checked){i
 for(const k of['lo','hi','single'])$(k).oninput=layers;
 $('all').onclick=()=>{$('single').checked=false;lo=0;hi=M.size[1]-1;refresh()};
 $('reset').onclick=resetView;
-const VER='18.12.2026 01:19',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
+const VER='18.12.2026 04:01',ICO=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto" aria-hidden="true">'+p+'</svg>';
 const SUN=ICO('<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>'),MOON=ICO('<path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="currentColor"/>');
 function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t==='light'?MOON:SUN;$('verT').textContent=VER.startsWith('__')?'':T('Обновление от ')+VER;$('theme').title=T(t==='light'?'Тёмная тема':'Светлая тема');$('theme').setAttribute('aria-label',$('theme').title);try{localStorage.setItem('blockshop-theme',t)}catch(e){}}
 {let t=null;try{t=localStorage.getItem('blockshop-theme')}catch(e){}setTheme(t==='light'?'light':'dark')}
@@ -1692,7 +1753,7 @@ $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';openFile(f)};
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();openFile(e.dataTransfer.files[0])});
 /* ---------- language ---------- */
-const UI=[['#bRul'],['#rulX'],['#libT'],['#libX'],['#libNew'],['#dlP'],['#dlP small'],['#bDel'],['#bUndo'],['#accT'],['#tabC span'],['#cicons span'],['#czip'],['#selCopy span'],['#fillCopy'],['#pasteH'],['#pasteRot span'],['#pasteMir span'],['[data-emb="0"]'],['[data-emb="1"]'],['#pasteGo'],['#pasteX'],['#walkX span'],['#walkFly span'],['#tabM span:first-child'],['#tabF span'],['#symT'],['[data-sym="0"]'],['[data-sym="1"]'],['[data-sym="2"]'],['[data-sym="3"]'],['#symP .lb'],['#brT'],['#fillTop'],['#fillBot'],['#fillGo'],['#fillRe'],['#fillDel'],['#fillX'],['#selRot span'],['#selFlip span'],['#themesB'],['#tT'],['#tH'],['#tclose'],['#selAll span'],['#buildB'],['#bpT'],['#bExit'],['#bLayT'],['[data-m=plan]'],['#bDone'],['#top b'],['#zipb'],['#open'],['#dlT'],['#dlL'],['#dlL small'],['#dlB'],['#langT'],['#zip2'],['#texb'],['#ctrlT'],['.keys span'],['#lay summary'],['#lay label'],['#all'],['#selR'],['#selD'],['#mat b'],['#pclose'],['#toast button']];
+const UI=[['#bRul'],['#bCo'],['#coM'],['#coT'],['#coClr'],['#coX'],['#coCancel'],['#rulX'],['#libT'],['#libX'],['#libNew'],['#dlP'],['#dlP small'],['#bDel'],['#bUndo'],['#accT'],['#tabC span'],['#cicons span'],['#czip'],['#selCopy span'],['#fillCopy'],['#pasteH'],['#pasteRot span'],['#pasteMir span'],['[data-emb="0"]'],['[data-emb="1"]'],['#pasteGo'],['#pasteX'],['#walkX span'],['#walkFly span'],['#tabM span:first-child'],['#tabF span'],['#symT'],['[data-sym="0"]'],['[data-sym="1"]'],['[data-sym="2"]'],['[data-sym="3"]'],['#symP .lb'],['#brT'],['#fillTop'],['#fillBot'],['#fillGo'],['#fillRe'],['#fillDel'],['#fillX'],['#selRot span'],['#selFlip span'],['#themesB'],['#tT'],['#tH'],['#tclose'],['#selAll span'],['#buildB'],['#bpT'],['#bExit'],['#bLayT'],['[data-m=plan]'],['#bDone'],['#top b'],['#zipb'],['#open'],['#dlT'],['#dlL'],['#dlL small'],['#dlB'],['#langT'],['#zip2'],['#texb'],['#ctrlT'],['.keys span'],['#lay summary'],['#lay label'],['#all'],['#selR'],['#selD'],['#mat b'],['#pclose'],['#toast button']];
 const UIA=[['[data-tool=ruler]','title'],['[data-tool=ruler]','aria-label'],['#pzIn','aria-label'],['#pzOut','aria-label'],['#pzFit','aria-label'],['[data-tool=paste]','title'],['#undo','aria-label'],['#redo','aria-label'],['#cback','aria-label'],['#cclose','aria-label'],['[data-tool=paste]','aria-label'],['#selCopy','title'],['#walkB','title'],['#walkB','aria-label'],['#jumpB','aria-label'],['#downB','aria-label'],['[data-tool=brush]','title'],['[data-tool=brush]','aria-label'],['[data-tool=fill]','title'],['[data-tool=fill]','aria-label'],['#symB','title'],['#symB','aria-label'],['#selRot','title'],['#selFlip','title'],['[data-tool=select]','title'],['[data-tool=select]','aria-label'],['[data-tool=multi]','title'],['[data-tool=multi]','aria-label'],['[data-tool=add]','title'],['[data-tool=add]','aria-label'],['#slotB','title'],['#slotB','aria-label'],['#bPrev','aria-label'],['#bNext','aria-label'],['#bR','aria-label'],['#gear','aria-label'],['#undo','title'],['#undo','aria-label'],['#redo','title'],['#redo','aria-label'],['#reset','title'],['#reset','aria-label'],['#selX','aria-label'],['#q','placeholder'],['#pq','placeholder']];
 const orig=[];
 for(const[q]of UI)for(const e of document.querySelectorAll(q)){const t=[...e.childNodes].find(x=>x.nodeType===3&&x.data.trim());if(t)orig.push([v=>t.data=t.data.replace(t.data.trim(),v),t.data.trim(),t,t.data])}
@@ -1709,7 +1770,7 @@ function setLang(l){lang=LI[l]===undefined?'ru':l;try{window.SITE?.paint?.();syS
  for(const[f,ru]of orig)f(T(ru));
  for(const b of $('langs').children)b.classList.toggle('on',b.dataset.l===lang);
  setTheme(document.documentElement.dataset.theme);
- if(M){clearSel();list();if(B.on)renderBuild()}}
+ if(M){clearSel();list();if(B.on)renderBuild();coUI()}}
 for(const b of $('langs').children)b.onclick=()=>setLang(b.dataset.l);
 {let l=null;try{l=localStorage.getItem('blockshop-lang')}catch(e){}setLang(l||'ru')}
 /* ---------- recolor ---------- */
@@ -1912,7 +1973,7 @@ function renderBuild(){
  document.body.classList.toggle('bdel',B.del);$('bDel').classList.toggle('on',B.del);$('bUndo').disabled=!B.ops.length;
  $('bHint').textContent=T(B.del?'Клацни по блоку, и он удалится из постройки':matchMedia('(pointer:coarse)').matches?'Тап: выделить блок. Зажми и веди по блокам: все станут построенными. С отмеченного: отметки снимаются':'Левая кнопка: выделить блок. Правая: построила, блок станет прозрачным');
  const[X,Y,Z]=M.size;for(let y=0;y<Y;y++)for(const[n,c]of layerCounts(y)){total+=c;done+=got(y+'|'+n,c)}
- {const[a,b]=span();$('bY').textContent=Math.max(1,Math.min(b-a+1,B.y-a+1))+' / '+(b-a+1);$('bR').min=Math.min(a,B.y);$('bR').max=Math.max(b,B.y);$('bR').value=B.y}
+ {const[a,b]=span();{const f=coF();$('bY').textContent=Math.max(1,Math.min(b-a+1,B.y-a+1))+' / '+(b-a+1);const e=$('bWy');e.hidden=!f;if(f)e.textContent=T('Высота в игре')+': Y '+(f.q0.w[1]+B.y-f.q0.c[1])}$('bR').min=Math.min(a,B.y);$('bR').max=Math.max(b,B.y);$('bR').value=B.y}
  $('bBar').style.width=(total?done/total*100:0)+'%';
  $('bProg').textContent=total&&done===total?T('Постройка готова!'):T('Построено ')+done+T(' из ')+total+' ('+Math.floor(total?done/total*100:0)+'%)';
  $('bagB').textContent='🎒 '+T('Взять с собой');
@@ -1932,13 +1993,14 @@ function renderBuild(){
  const plan=B.mode==='plan';document.body.classList.toggle('plan',plan);$('plan').hidden=!plan;
  lo=0;hi=B.y;relayer();if(plan)drawPlan()}
 let PG=null,PH=null,PBOX=null;
-const PV={z:1,x:0,y:0,k:''},RW=26;
+const PV={z:1,x:0,y:0,k:''};let RW=26;
 // the plan keeps the same frame on every layer, so the numbers on the rulers always mean the same column
 function planBox(){const top=hist[hist.length-1];if(PBOX&&PBOX.M===M&&PBOX.n===hist.length&&PBOX.top===top&&PBOX.s===M.size)return PBOX;
  const[X,Y,Z]=M.size;let x0=X,x1=-1,z0=Z,z1=-1;
  for(let y=0,i=0;y<Y;y++)for(let z=0;z<Z;z++)for(let x=0;x<X;x++,i++)if(!empty(M.grid[i])){if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z}
  return PBOX={M,n:hist.length,top,s:M.size,x0,z0,nx:x1-x0+1,nz:z1-z0+1}}
 function drawPlan(){const c=$('plan');if(c.hidden)return;
+ const WF=coF();RW=WF?42:26;
  const w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,2);c.width=w*r;c.height=h*r;
  const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.imageSmoothingEnabled=false;
  const st=getComputedStyle(document.documentElement),V=k=>st.getPropertyValue(k).trim();
@@ -1998,13 +2060,16 @@ function drawPlan(){const c=$('plan');if(c.hidden)return;
   for(const c of[RU.a,RU.b])if(c){const[x,z]=P(c),col=inkAt(c);if(c[1]!==B.y)g.setLineDash([4,3]);frameAt(g,x+2,z+2,cell-4,cell-4,col,3);g.setLineDash([]);
    if(cell>=14){g.fillStyle=col;g.strokeStyle=halo(col);g.lineWidth=1.5;g.beginPath();g.arc(x+cell/2,z+cell/2,Math.min(5,cell/5),0,7);g.fill();g.stroke();g.lineWidth=1}}
   g.lineWidth=1}
+ if(CO.on){g.lineWidth=3;CO.p.forEach((q,i)=>{if(!q.c)return;const[x,z]=P(q.c),col=inkAt(q.c);if(q.c[1]!==B.y)g.setLineDash([4,3]);frameAt(g,x+2,z+2,cell-4,cell-4,col,3);g.setLineDash([]);
+  if(cell>=14){g.font='bold 11px system-ui,sans-serif';g.fillStyle=col;g.strokeStyle=halo(col);g.lineWidth=2.5;g.strokeText(String(i+1),x+cell/2,z+cell/2);g.fillText(String(i+1),x+cell/2,z+cell/2)}});g.lineWidth=1}
  g.globalAlpha=1;g.fillStyle=V('--panel');g.fillRect(0,0,w,RW);g.fillRect(0,0,RW,h);
  g.font='11px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
- const step=m=>[1,2,5,10,20,50,100,200].find(n=>n*cell>=m)||500,sx=step(24),sz=step(16);
+ const step=m=>[1,2,5,10,20,50,100,200].find(n=>n*cell>=m)||500,sx=step(WF?38:24),sz=step(16),hl=i=>WF?String(wc([x0+i,B.y,z0],WF)[WF.hk]):String(i+1),vl=j=>WF?String(wc([x0,B.y,z0+j],WF)[WF.vk]):String(j+1);
  const tag=(n,px,pz,on)=>{if(on){g.fillStyle=acc;const t=Math.max(20,g.measureText(n).width+8);g.beginPath();g.roundRect?g.roundRect(px-Math.min(t,pz<RW?t:RW-2)/2,pz-9,Math.min(t,pz<RW?t:RW-2),18,6):g.rect(px-10,pz-9,20,18);g.fill()}g.fillStyle=on?'#fff':mut;g.fillText(n,px,pz)};
- for(let i=i0;i<=i1;i++){const px=ox+(i+.5)*cell;if(px<RW+6||(PH&&Math.abs(PH.i-i)*cell<20))continue;if(i===0||((i+1)%sx===0&&i*cell>=18))tag(String(i+1),px,RW/2,false)}
- for(let j=j0;j<=j1;j++){const pz=oz+(j+.5)*cell;if(pz<RW+6||(PH&&Math.abs(PH.j-j)*cell<14))continue;if(j===0||(j+1)%sz===0)tag(String(j+1),RW/2,pz,false)}
- if(PH&&PH.i<nx&&PH.j<nz){const px=ox+(PH.i+.5)*cell,pz=oz+(PH.j+.5)*cell;if(px>RW)tag(String(PH.i+1),px,RW/2,true);if(pz>RW)tag(String(PH.j+1),RW/2,pz,true)}
+ for(let i=i0;i<=i1;i++){const px=ox+(i+.5)*cell;if(px<RW+6||(PH&&Math.abs(PH.i-i)*cell<20))continue;if(WF?(wc([x0+i,B.y,z0],WF)[WF.hk]%sx===0):(i===0||((i+1)%sx===0&&i*cell>=18)))tag(hl(i),px,RW/2,false)}
+ for(let j=j0;j<=j1;j++){const pz=oz+(j+.5)*cell;if(pz<RW+6||(PH&&Math.abs(PH.j-j)*cell<14))continue;if(WF?(wc([x0,B.y,z0+j],WF)[WF.vk]%sz===0):(j===0||(j+1)%sz===0))tag(vl(j),RW/2,pz,false)}
+ if(PH&&PH.i<nx&&PH.j<nz){const px=ox+(PH.i+.5)*cell,pz=oz+(PH.j+.5)*cell;if(px>RW)tag(hl(PH.i),px,RW/2,true);if(pz>RW)tag(vl(PH.j),RW/2,pz,true)}
+ if(WF){g.font='10px system-ui,sans-serif';g.fillStyle=mut;const A=(k,s)=>(s<0?'−':'+')+(k?'Z':'X');g.fillText('→'+A(WF.hk,WF.hs),RW/2,9);g.fillText('↓'+A(WF.vk,WF.vs),RW/2,21);g.font='11px system-ui,sans-serif'}
  g.fillStyle=V('--panel');g.fillRect(0,0,RW,RW)}
 let planRAF=0;
 const planSoon=()=>{if(!planRAF)planRAF=requestAnimationFrame(()=>{planRAF=0;if(B.on)drawPlan()})};
@@ -2013,7 +2078,7 @@ function planCell(e){if(!PG)return null;const r=$('plan').getBoundingClientRect(
  return x<0||z<0||x>=PG.nx||z>=PG.nz?null:[x+PG.x0,B.y,z+PG.z0]}
 function planHover(c){const e=$('pinfo');
  PH=c?{i:c[0]-PG.x0,j:c[2]-PG.z0}:null;e.hidden=!c;
- if(c){const id=cellAt(c);e.textContent='→ '+(PH.i+1)+'   ↓ '+(PH.j+1)+(empty(id)?'':'   ·   '+info(M.pal[id].name).ru)}planSoon()}
+ if(c){const id=cellAt(c);const w=wc(c);e.textContent=(w?wcTxt(w)+'   ('+(PH.i+1)+' · '+(PH.j+1)+')':'→ '+(PH.i+1)+'   ↓ '+(PH.j+1))+(empty(id)?'':'   ·   '+info(M.pal[id].name).ru)}planSoon()}
 function planZoom(px,pz,f,keep){if(!PG)return;const z0_=PV.z,z1_=Math.min(Math.max(1,64/PG.fit),Math.max(1,z0_*f)),k=z1_/z0_;
  const ox=px-(px-PG.ox)*k,oz=pz-(pz-PG.oz)*k,cell=PG.fit*z1_;
  PV.z=z1_;PV.x=ox-(RW+(PG.w-RW-PG.nx*cell)/2);PV.y=oz-(RW+(PG.h-RW-PG.nz*cell)/2);if(z1_===1&&!keep)PV.x=PV.y=0;drawPlan()}
@@ -2043,7 +2108,7 @@ P.onpointerup=P.onpointercancel=e=>{
  if(BS&&e.pointerId===BS.id)bsEnd();
  if(!PP.delete(e.pointerId)||PP.size||!PT)return;
  const t=PT;PT=null;clearTimeout(t.timer);
- if(e.type==='pointerup'&&!t.moved&&!t.long){const c=planCell(e);if(RU.on)rulTap(c);else bAct(c,false)}};
+ if(e.type==='pointerup'&&!t.moved&&!t.long){const c=planCell(e);if(CO.on&&CO.pick!=null)coTap(c);else if(RU.on)rulTap(c);else bAct(c,false)}};
 P.onpointerleave=e=>{if(e.pointerType==='mouse'&&!PP.size&&!PD)planHover(null)};
 const mid=f=>()=>{if(PG)planZoom(RW+(PG.w-RW)/2,RW+(PG.h-RW)/2,f)};
 $('pzIn').onclick=mid(1.5);$('pzOut').onclick=mid(1/1.5);$('pzFit').onclick=()=>{PV.z=1;PV.x=PV.y=0;drawPlan()}}
@@ -2215,6 +2280,7 @@ async function asSave(){if(AS.frozen||AS.loading||AS.busy||!LIB.id||!fileName||s
   if(nb)AS.b=b;AS.p=p;
  }catch(e){AS.ok=false}finally{AS.busy=false}}
 function asTick(){if(!AS.ok||AS.frozen||AS.loading||!M||!LIB.id)return;
+ {const h=hist.length+'|'+fut.length;if(h!==CO.h){CO.h=h;if(CO.p.some(q=>q.c))coSave()}}
  const now=JSON.stringify([asView(),hist.length,fut.length]);
  if(now!==AS.seen){AS.seen=now;AS.at=Date.now();return}
  if(Date.now()-AS.at>500)asSave()}
@@ -2270,7 +2336,7 @@ async function renderLib(){const G=$('lgrid');G.textContent='';
    for(let i=0;i<100&&AS.busy;i++)await nap(100);
    const was=q.id===LIB.id;if(was)AS.loading=true;
    LIB.list=LIB.list.filter(x=>x!==q);
-   try{for(const k of Object.keys(localStorage))if(k.startsWith('blockshop-build:#'+q.id+':')||k==='blockshop-farm:#'+q.id||k==='blockshop-bag:#'+q.id)localStorage.removeItem(k)}catch(e){}
+   try{for(const k of Object.keys(localStorage))if(k.startsWith('blockshop-build:#'+q.id+':')||k==='blockshop-farm:#'+q.id||k==='blockshop-bag:#'+q.id||k==='blockshop-wc:#'+q.id)localStorage.removeItem(k)}catch(e){}
    await idb('readwrite',st=>{st.delete('b:'+q.id);st.delete('p:'+q.id);return st.put(LIB.list,'lib')});
    if(was){B.mem=null;LIB.id=null;exitWalk();
     const nx=[...LIB.list].sort((a,b)=>b.t-a.t);let ok=false;
@@ -2467,7 +2533,7 @@ window.SITE={user:null,err:null};
    let prev=null;try{prev=localStorage.getItem('blockshop-uid')}catch(e){}
    if(prev&&prev!==u.uid){ // another person signed in on this browser: don't mix their builds with the previous ones
     AS.frozen=true;
-    try{await idb('readwrite',st=>st.clear());for(const k of Object.keys(localStorage))if(/^blockshop-(build|farm|bag)/.test(k))localStorage.removeItem(k)}catch(e){}
+    try{await idb('readwrite',st=>st.clear());for(const k of Object.keys(localStorage))if(/^blockshop-(build|farm|bag|wc)/.test(k))localStorage.removeItem(k)}catch(e){}
     localStorage.setItem('blockshop-uid',u.uid);location.reload();return}
    try{localStorage.setItem('blockshop-uid',u.uid)}catch(e){}
    ready(u)});
